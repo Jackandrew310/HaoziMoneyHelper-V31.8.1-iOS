@@ -1,0 +1,330 @@
+{
+  "manifest_version": "31.0.0",
+  "schema_version": 1,
+  "updated_at": "2026-12-13",
+  "description": "浩子搞钱助手双端声明式行情源路由与自愈策略清单（Windows & iOS 共用）",
+  "hedging": {
+    "enabled": true,
+    "p95_multiplier": 1.6,
+    "t0_soft_timeout_ms": {
+      "min": 350,
+      "default": 480,
+      "max": 1500
+    },
+    "kline_soft_timeout_ms": {
+      "min": 900,
+      "default": 1800,
+      "max": 2800
+    },
+    "intraday_soft_timeout_ms": {
+      "min": 500,
+      "default": 800,
+      "max": 1800
+    }
+  },
+  "aimd": {
+    "min_concurrency": 2,
+    "initial_concurrency": 4,
+    "max_concurrency": 8,
+    "additive_step_successes": 6,
+    "multiplicative_beta": 0.5,
+    "cooldown_steps_sec": [
+      15,
+      45,
+      120
+    ]
+  },
+  "sanity": {
+    "kline_qfq_overlap_days": 3,
+    "kline_qfq_max_drift_pct": 0.5,
+    "t0_max_price_jump_pct": 25.0,
+    "t0_required_fields": [
+      "price",
+      "prev_close"
+    ],
+    "t0_hydratable_fields": [
+      "prev_close",
+      "open",
+      "high",
+      "low",
+      "volume",
+      "amount",
+      "amount_yi",
+      "turnover",
+      "total_cap_yi",
+      "float_cap_yi",
+      "pe_ttm",
+      "pb",
+      "amplitude",
+      "name",
+      "pct",
+      "change_pct",
+      "trade_date"
+    ],
+    "kline_cold_ttl_intraday_sec": 21600,
+    "kline_cold_ttl_closed_sec": 43200
+  },
+  "markets": {
+    "CN_MAIN": {
+      "quote_order": [
+        "tencent",
+        "eastmoney",
+        "sina"
+      ],
+      "kline_order": [
+        "tencent",
+        "eastmoney",
+        "sina",
+        "yahoo"
+      ],
+      "intraday_order": [
+        "eastmoney",
+        "tencent",
+        "sina"
+      ],
+      "batch_size": {
+        "tencent": 60,
+        "eastmoney": 40,
+        "sina": 60
+      }
+    },
+    "CN_BJ": {
+      "quote_order": [
+        "eastmoney",
+        "tencent",
+        "sina"
+      ],
+      "kline_order": [
+        "eastmoney",
+        "tencent",
+        "sina"
+      ],
+      "intraday_order": [
+        "eastmoney",
+        "tencent",
+        "sina"
+      ],
+      "batch_size": {
+        "eastmoney": 30,
+        "tencent": 40,
+        "sina": 40
+      }
+    },
+    "CN_ETF": {
+      "quote_order": [
+        "tencent",
+        "eastmoney",
+        "sina"
+      ],
+      "kline_order": [
+        "tencent",
+        "eastmoney",
+        "sina"
+      ],
+      "intraday_order": [
+        "eastmoney",
+        "tencent",
+        "sina"
+      ],
+      "batch_size": {
+        "tencent": 60,
+        "eastmoney": 40,
+        "sina": 60
+      }
+    },
+    "HK": {
+      "quote_order": [
+        "tencent",
+        "eastmoney",
+        "yahoo"
+      ],
+      "kline_order": [
+        "tencent",
+        "yahoo",
+        "eastmoney",
+        "stooq"
+      ],
+      "intraday_order": [
+        "tencent",
+        "eastmoney",
+        "yahoo"
+      ],
+      "batch_size": {
+        "tencent": 40,
+        "eastmoney": 30,
+        "yahoo": 20
+      }
+    },
+    "US": {
+      "quote_order": [
+        "tencent",
+        "sina",
+        "yahoo",
+        "eastmoney",
+        "stooq"
+      ],
+      "kline_order": [
+        "tencent",
+        "yahoo",
+        "stooq",
+        "eastmoney"
+      ],
+      "intraday_order": [
+        "yahoo",
+        "tencent",
+        "eastmoney"
+      ],
+      "batch_size": {
+        "tencent": 40,
+        "sina": 40,
+        "yahoo": 20,
+        "eastmoney": 25,
+        "stooq": 10
+      }
+    },
+    "CRYPTO": {
+      "quote_order": [
+        "binance",
+        "okx",
+        "gate",
+        "htx",
+        "cryptocompare",
+        "sina"
+      ],
+      "kline_order": [
+        "binance",
+        "okx",
+        "gate",
+        "htx",
+        "cryptocompare"
+      ],
+      "intraday_order": [
+        "binance",
+        "okx",
+        "gate"
+      ],
+      "batch_size": {
+        "binance": 30,
+        "okx": 20,
+        "gate": 20,
+        "htx": 20,
+        "cryptocompare": 20,
+        "sina": 30
+      }
+    },
+    "EU": {
+      "quote_order": [
+        "yahoo",
+        "eastmoney",
+        "tencent",
+        "stooq"
+      ],
+      "kline_order": [
+        "yahoo",
+        "stooq",
+        "eastmoney",
+        "tencent"
+      ],
+      "intraday_order": [
+        "yahoo",
+        "eastmoney",
+        "tencent"
+      ],
+      "batch_size": {
+        "yahoo": 20,
+        "eastmoney": 25,
+        "tencent": 30,
+        "stooq": 10
+      }
+    },
+    "JP": {
+      "quote_order": [
+        "yahoo",
+        "eastmoney",
+        "tencent",
+        "stooq"
+      ],
+      "kline_order": [
+        "yahoo",
+        "stooq",
+        "eastmoney",
+        "tencent"
+      ],
+      "intraday_order": [
+        "yahoo",
+        "eastmoney",
+        "tencent"
+      ],
+      "batch_size": {
+        "yahoo": 20,
+        "eastmoney": 25,
+        "tencent": 30,
+        "stooq": 10
+      }
+    },
+    "GLOBAL": {
+      "quote_order": [
+        "yahoo",
+        "eastmoney",
+        "tencent",
+        "stooq"
+      ],
+      "kline_order": [
+        "yahoo",
+        "stooq",
+        "eastmoney",
+        "tencent"
+      ],
+      "intraday_order": [
+        "yahoo",
+        "eastmoney",
+        "tencent"
+      ],
+      "batch_size": {
+        "yahoo": 20,
+        "eastmoney": 25,
+        "tencent": 30,
+        "stooq": 10
+      }
+    }
+  },
+  "host_pools": {
+    "eastmoney_quote": [
+      "push2.eastmoney.com",
+      "82.push2.eastmoney.com",
+      "push2ex.eastmoney.com"
+    ],
+    "eastmoney_kline": [
+      "push2his.eastmoney.com",
+      "82.push2his.eastmoney.com"
+    ],
+    "tencent_quote": [
+      "qt.gtimg.cn",
+      "sqt.gtimg.cn"
+    ],
+    "tencent_kline": [
+      "web.ifzq.gtimg.cn",
+      "proxy.finance.qq.com"
+    ],
+    "sina_quote": [
+      "hq.sinajs.cn"
+    ],
+    "data-api.binance.vision": [
+      "data-api.binance.vision",
+      "api.binance.com",
+      "api1.binance.com"
+    ],
+    "www.okx.com": [
+      "www.okx.com",
+      "aws.okx.com"
+    ]
+  },
+  "fault_playbooks": {
+    "NET_TCP_STALL": "reset_host_pool_and_failover",
+    "NET_DNS_HIJACK": "flush_pool_and_switch_backup_host",
+    "SRC_RATE_LIMIT": "aimd_halve_and_cooldown_rotate_host",
+    "SRC_SCHEMA_DRIFT": "trip_parser_breaker_and_failover",
+    "DATA_POISONING": "reject_packet_and_cross_verify",
+    "LOCAL_CACHE_CORRUPT": "atomic_reset_cache_and_backfill"
+  }
+}

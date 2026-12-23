@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <!-- 默认不启用 App Groups 以兼容免费个人 Apple ID (Personal Team) 开箱即签。
+         若使用付费 Apple Developer 账号 ($99/年) 并需启用桌面小组件与灵动岛跨进程数据共享，
+         请取消下方注释（或在 Xcode Signing & Capabilities -> + Capability -> App Groups 中勾选 group.com.haozi.moneyhelper）：
+    <key>com.apple.security.application-groups</key>
+    <array>
+        <string>group.com.haozi.moneyhelper</string>
+    </array>
+    -->
+</dict>
+</plist>

@@ -1,0 +1,419 @@
+{
+  "meta": {
+    "as_of": "2026-12-18",
+    "refreshed_at": "2026-12-18 10:42:02",
+    "pulse_ts": 1797561722,
+    "watchlist_scanned": 0,
+    "degraded": [],
+    "version": "25.3.1-q6-v3.2"
+  },
+  "market_sentiment": {
+    "limit_up_total": 37,
+    "limit_up_pool": [
+      {
+        "code": "002609",
+        "name": "捷顺科技",
+        "price": 8.2,
+        "change_pct": 10.07,
+        "high_days": "首板",
+        "continuous_days": 1,
+        "reason": "生态合作+AI停车+鸿蒙通行",
+        "seal_yi": 0.87,
+        "open_num": 2
+      },
+      {
+        "code": "002617",
+        "name": "露笑科技",
+        "price": 5.7,
+        "change_pct": 10.04,
+        "high_days": "首板",
+        "continuous_days": 1,
+        "reason": "碳化硅衬底+8英寸销售+人形机器人",
+        "seal_yi": 4.76,
+        "open_num": 1
+      },
+      {
+        "code": "603080",
+        "name": "新疆火炬",
+        "price": 32.42,
+        "change_pct": 10.01,
+        "high_days": "首板",
+        "continuous_days": 1,
+        "reason": "人形机器人+滚珠丝杠+燃气主业聚焦",
+        "seal_yi": 0.51,
+        "open_num": 8
+      },
+      {
+        "code": "000721",
+        "name": "西安饮食",
+        "price": 10.43,
+        "change_pct": 10.02,
+        "high_days": "首板",
+        "continuous_days": 1,
+        "reason": "餐饮+资产出售+中华老字号+国企改革",
+        "seal_yi": 1.08,
+        "open_num": 3
+      },
+      {
+        "code": "002242",
+        "name": "九阳股份",
+        "price": 36.03,
+        "change_pct": 10.02,
+        "high_days": "首板",
+        "continuous_days": 1,
+        "reason": "小家电+机器人投资+羊字辈",
+        "seal_yi": 7.76,
+        "open_num": 1
+      },
+      {
+        "code": "002693",
+        "name": "双成药业",
+        "price": 8.09,
+        "change_pct": 10.07,
+        "high_days": "首板",
+        "continuous_days": 1,
+        "reason": "海南自贸区+药品出海+辅助生殖+受托生产",
+        "seal_yi": 1.21,
+        "open_num": 1
+      },
+      {
+        "code": "002258",
+        "name": "利尔化学",
+        "price": 13.52,
+        "change_pct": 10.01,
+        "high_days": "首板",
+        "continuous_days": 1,
+        "reason": "控股权变更+精草铵膦+草铵膦",
+        "seal_yi": 2.53,
+        "open_num": 0
+      },
+      {
+        "code": "001317",
+        "name": "三羊马",
+        "price": 44.96,
+        "change_pct": 10.01,
+        "high_days": "2天2板",
+        "continuous_days": 1,
+        "reason": "汽车物流+三季报扭亏+羊字辈",
+        "seal_yi": 1.22,
+        "open_num": 0
+      },
+      {
+        "code": "300086",
+        "name": "康芝药业",
+        "price": 5.5,
+        "change_pct": 20.09,
+        "high_days": "首板",
+        "continuous_days": 1,
+        "reason": "儿童药+海南自贸港+控股股东质押",
+        "seal_yi": 0.66,
+        "open_num": 1
+      },
+      {
+        "code": "603109",
+        "name": "神驰机电",
+        "price": 17.92,
+        "change_pct": 10.01,
+        "high_days": "首板",
+        "continuous_days": 1,
+        "reason": "机器人合作+小型发电机+储能",
+        "seal_yi": 0.8,
+        "open_num": 4
+      },
+      {
+        "code": "002119",
+        "name": "康强电子",
+        "price": 21.92,
+        "change_pct": 9.98,
+        "high_days": "首板",
+        "continuous_days": 1,
+        "reason": "存储芯片+引线框架满产+半导体封装材料",
+        "seal_yi": 3.68,
+        "open_num": 1
+      },
+      {
+        "code": "603307",
+        "name": "扬州金泉",
+        "price": 28.83,
+        "change_pct": 10.0,
+        "high_days": "首板",
+        "continuous_days": 1,
+        "reason": "户外用品+体育产业+外销",
+        "seal_yi": 0.26,
+        "open_num": 0
+      },
+      {
+        "code": "002682",
+        "name": "龙洲股份",
+        "price": 4.15,
+        "change_pct": 10.08,
+        "high_days": "首板",
+        "continuous_days": 1,
+        "reason": "宁德时代换电+排水机器人+沥青物流+龙岩国资",
+        "seal_yi": 1.03,
+        "open_num": 1
+      },
+      {
+        "code": "000572",
+        "name": "海马汽车",
+        "price": 3.5,
+        "change_pct": 10.06,
+        "high_days": "5天3板",
+        "continuous_days": 1,
+        "reason": "海南自贸港+氢能汽车+出口基地",
+        "seal_yi": 2.53,
+        "open_num": 0
+      },
+      {
+        "code": "603360",
+        "name": "百傲化学",
+        "price": 11.94,
+        "change_pct": 10.05,
+        "high_days": "首板",
+        "continuous_days": 1,
+        "reason": "光刻机+半导体设备+混合键合+工业杀菌剂",
+        "seal_yi": 1.57,
+        "open_num": 0
+      },
+      {
+        "code": "002320",
+        "name": "海峡股份",
+        "price": 5.69,
+        "change_pct": 10.06,
+        "high_days": "首板",
+        "continuous_days": 1,
+        "reason": "海南自贸区+客滚运输+封关红利",
+        "seal_yi": 1.38,
+        "open_num": 0
+      }
+    ],
+    "hot_stocks": [
+      {
+        "code": "002467",
+        "name": "二六三",
+        "rank": 1,
+        "change_pct": null,
+        "heat": 966857.0,
+        "tag": "9天6板 · 云办公 · Web3.0"
+      },
+      {
+        "code": "000158",
+        "name": "常山北明",
+        "rank": 2,
+        "change_pct": null,
+        "heat": 849194.0,
+        "tag": "持续上榜 · 华为昇腾 · 华为盘古"
+      },
+      {
+        "code": "002268",
+        "name": "电科网安",
+        "rank": 3,
+        "change_pct": null,
+        "heat": 788294.0,
+        "tag": "12天6板 · 数字货币 · 跨境支付(CIPS)"
+      },
+      {
+        "code": "002086",
+        "name": "东方海洋",
+        "rank": 4,
+        "change_pct": null,
+        "heat": 729218.0,
+        "tag": "持续上榜 · 预制菜 · 幽门螺杆菌概念"
+      },
+      {
+        "code": "600376",
+        "name": "首开股份",
+        "rank": 5,
+        "change_pct": null,
+        "heat": 642622.0,
+        "tag": "5天4板 · 物业管理 · 租售同权"
+      },
+      {
+        "code": "600877",
+        "name": "电科芯片",
+        "rank": 6,
+        "change_pct": null,
+        "heat": 592423.0,
+        "tag": "4天3板 · MCU芯片 · 卫星导航"
+      },
+      {
+        "code": "002045",
+        "name": "国光电器",
+        "rank": 7,
+        "change_pct": null,
+        "heat": 556844.0,
+        "tag": "3天3板 · 智能音箱 · 元宇宙"
+      },
+      {
+        "code": "000721",
+        "name": "西安饮食",
+        "rank": 8,
+        "change_pct": null,
+        "heat": 540229.0,
+        "tag": "10天7板 · 预制菜 · 职业教育"
+      },
+      {
+        "code": "002685",
+        "name": "华东重机",
+        "rank": 9,
+        "change_pct": null,
+        "heat": 523974.0,
+        "tag": "新型工业化 · 传感器"
+      },
+      {
+        "code": "002583",
+        "name": "海能达",
+        "rank": 10,
+        "change_pct": null,
+        "heat": 519525.0,
+        "tag": "2天2板 · 量子科技 · 卫星导航"
+      }
+    ],
+    "official_announcements": [
+      {
+        "code": "002475",
+        "name": "立讯精密",
+        "title": "H股公告-有关收购非全资子公司股权之关连交易",
+        "date": "2026-12-18",
+        "risk_level": "event",
+        "risk_tag": "并购重组",
+        "is_watchlist": false
+      },
+      {
+        "code": "301099",
+        "name": "雅创电子",
+        "title": "关于公司发行股份及支付现金购买资产并募集配套资金事项获深圳证券交易所并购重组审核委员会审核通过…",
+        "date": "2026-12-18",
+        "risk_level": "event",
+        "risk_tag": "并购重组",
+        "is_watchlist": false
+      },
+      {
+        "code": "603906",
+        "name": "龙蟠科技",
+        "title": "江苏龙蟠科技集团股份有限公司关于使用闲置募集资金进行现金管理的进展公告",
+        "date": "2026-12-18",
+        "risk_level": "normal",
+        "risk_tag": "",
+        "is_watchlist": false
+      },
+      {
+        "code": "603879",
+        "name": "永悦科技",
+        "title": "永悦科技2026年第一次临时股东会会议资料",
+        "date": "2026-12-18",
+        "risk_level": "normal",
+        "risk_tag": "",
+        "is_watchlist": false
+      },
+      {
+        "code": "601218",
+        "name": "吉鑫科技",
+        "title": "江苏吉鑫风能科技股份有限公司2026年第一次临时股东会决议公告",
+        "date": "2026-12-18",
+        "risk_level": "normal",
+        "risk_tag": "",
+        "is_watchlist": false
+      },
+      {
+        "code": "603728",
+        "name": "鸣志电器",
+        "title": "《关于公司股票交易异常波动的征询函》的回函",
+        "date": "2026-12-18",
+        "risk_level": "normal",
+        "risk_tag": "",
+        "is_watchlist": false
+      },
+      {
+        "code": "603728",
+        "name": "鸣志电器",
+        "title": "股票交易异常波动公告",
+        "date": "2026-12-18",
+        "risk_level": "normal",
+        "risk_tag": "",
+        "is_watchlist": false
+      },
+      {
+        "code": "601218",
+        "name": "吉鑫科技",
+        "title": "上海市锦天城律师事务所关于江苏吉鑫风能科技股份有限公司2026年第一次临时股东会之法律意见书",
+        "date": "2026-12-18",
+        "risk_level": "normal",
+        "risk_tag": "",
+        "is_watchlist": false
+      },
+      {
+        "code": "601218",
+        "name": "吉鑫科技",
+        "title": "北京市中伦（上海）律师事务所关于中证中小投资者服务中心有限责任公司公开征集江苏吉鑫风能科技股份…",
+        "date": "2026-12-18",
+        "risk_level": "normal",
+        "risk_tag": "",
+        "is_watchlist": false
+      },
+      {
+        "code": "601218",
+        "name": "吉鑫科技",
+        "title": "江苏吉鑫风能科技股份有限公司关于第七届董事会第一次会议决议的公告",
+        "date": "2026-12-18",
+        "risk_level": "normal",
+        "risk_tag": "",
+        "is_watchlist": false
+      },
+      {
+        "code": "601218",
+        "name": "吉鑫科技",
+        "title": "江苏吉鑫风能科技股份有限公司关于聘任董事会秘书的公告",
+        "date": "2026-12-18",
+        "risk_level": "normal",
+        "risk_tag": "",
+        "is_watchlist": false
+      },
+      {
+        "code": "601218",
+        "name": "吉鑫科技",
+        "title": "江苏吉鑫风能科技股份有限公司关于董事会完成换届选举及聘任高级管理人员、证券事务代表的公告",
+        "date": "2026-12-18",
+        "risk_level": "normal",
+        "risk_tag": "",
+        "is_watchlist": false
+      },
+      {
+        "code": "600603",
+        "name": "广汇物流",
+        "title": "广汇物流股份有限公司关于为控股子公司提供担保的公告",
+        "date": "2026-12-18",
+        "risk_level": "normal",
+        "risk_tag": "",
+        "is_watchlist": false
+      },
+      {
+        "code": "600877",
+        "name": "电科芯片",
+        "title": "中电科芯片技术股份有限公司股票交易风险提示公告",
+        "date": "2026-12-18",
+        "risk_level": "normal",
+        "risk_tag": "",
+        "is_watchlist": false
+      },
+      {
+        "code": "688401",
+        "name": "路维光电",
+        "title": "国信证券股份有限公司关于深圳市路维光电股份有限公司不提前赎回“路维转债”的核查意见",
+        "date": "2026-12-18",
+        "risk_level": "normal",
+        "risk_tag": "",
+        "is_watchlist": false
+      },
+      {
+        "code": "688401",
+        "name": "路维光电",
+        "title": "路维光电关于不提前赎回“路维转债”的公告",
+        "date": "2026-12-18",
+        "risk_level": "normal",
+        "risk_tag": "",
+        "is_watchlist": false
+      }
+    ]
+  }
+}

@@ -1,0 +1,175 @@
+name: Build HaoziMoneyHelper iOS IPA
+
+on:
+  workflow_dispatch:
+    inputs:
+      signing_mode:
+        description: '签名模式（auto=检测到P12 Secrets自动签名，p12=强制P12签名，unsigned=仅导出未签名IPA）'
+        required: false
+        default: 'auto'
+        type: choice
+        options:
+          - auto
+          - p12
+          - unsigned
+      widget_mode:
+        description: '小组件处理（auto=通配符/双描述文件自动保留、单AppID自动剥离；keep=强制保留；strip=极简纯净无小组件）'
+        required: false
+        default: 'auto'
+        type: choice
+        options:
+          - auto
+          - keep
+          - strip
+      custom_bundle_id:
+        description: '自定义 Bundle ID（仅通配符 * 描述文件生效，留空默认 com.haozi.moneyhelper.ios）'
+        required: false
+        default: ''
+        type: string
+  push:
+    branches: [ main, master ]
+
+permissions:
+  contents: write
+
+jobs:
+  build-ipa:
+    runs-on: macos-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Locate iOS project root
+        id: paths
+        run: |
+          if [ -d "HaoziMoneyHelper.xcodeproj" ]; then
+            echo "ios_dir=." >> "$GITHUB_OUTPUT"
+          elif [ -d "ios_v1140/HaoziMoneyHelper.xcodeproj" ]; then
+            echo "ios_dir=ios_v1140" >> "$GITHUB_OUTPUT"
+          else
+            echo "Could not locate HaoziMoneyHelper.xcodeproj" >&2
+            exit 1
+          fi
+
+      - name: Select Xcode
+        run: xcode-select -p && xcodebuild -version
+
+      - name: Verify WebAssets entrypoint & JS syntax
+        run: |
+          IOS_DIR="${{ steps.paths.outputs.ios_dir }}"
+          test -f "$IOS_DIR/HaoziMoneyHelper/WebAssets/index.html"
+          node --version
+          for f in "$IOS_DIR"/HaoziMoneyHelper/WebAssets/*.js; do
+            echo "Checking $f"
+            node --check "$f"
+          done
+
+      - name: Build unsigned Release .app
+        run: |
+          IOS_DIR="${{ steps.paths.outputs.ios_dir }}"
+          xcodebuild \
+            -project "$IOS_DIR/HaoziMoneyHelper.xcodeproj" \
+            -scheme HaoziMoneyHelper \
+            -destination 'generic/platform=iOS' \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGNING_ALLOWED=NO \
+            clean build
+
+      - name: Package & Sign .ipa (P12 Auto / Unsigned Fallback)
+        id: package
+        env:
+          APPLE_P12_BASE64: ${{ secrets.APPLE_P12_BASE64 }}
+          APPLE_P12_PASSWORD: ${{ secrets.APPLE_P12_PASSWORD }}
+          APPLE_PROVISION_PROFILE_BASE64: ${{ secrets.APPLE_PROVISION_PROFILE_BASE64 }}
+          APPLE_WIDGET_PROVISION_PROFILE_BASE64: ${{ secrets.APPLE_WIDGET_PROVISION_PROFILE_BASE64 }}
+          INPUT_SIGNING_MODE: ${{ github.event.inputs.signing_mode || 'auto' }}
+          INPUT_WIDGET_MODE: ${{ github.event.inputs.widget_mode || 'auto' }}
+          INPUT_CUSTOM_BUNDLE_ID: ${{ github.event.inputs.custom_bundle_id || '' }}
+        run: |
+          set -euo pipefail
+          IOS_DIR="${{ steps.paths.outputs.ios_dir }}"
+          APP_PATH="build/Build/Products/Release-iphoneos/HaoziMoneyHelper.app"
+          test -f "${APP_PATH}/WebAssets/index.html"
+          APP_VERSION=$(/usr/libexec/PlistBuddy -c "Print :CFBundleShortVersionString" "${APP_PATH}/Info.plist")
+          if [ -z "${APP_VERSION}" ]; then
+            echo "Failed to read CFBundleShortVersionString from Info.plist" >&2
+            exit 1
+          fi
+
+          HAS_P12="0"
+          if [ -n "${APPLE_P12_BASE64}" ] && [ -n "${APPLE_PROVISION_PROFILE_BASE64}" ]; then
+            HAS_P12="1"
+          fi
+
+          USE_P12="0"
+          if [ "${INPUT_SIGNING_MODE}" = "p12" ]; then
+            if [ "${HAS_P12}" != "1" ]; then
+              echo "ERROR: signing_mode=p12 需要配置仓库 Secrets: APPLE_P12_BASE64 与 APPLE_PROVISION_PROFILE_BASE64" >&2
+              exit 1
+            fi
+            USE_P12="1"
+          elif [ "${INPUT_SIGNING_MODE}" = "auto" ] && [ "${HAS_P12}" = "1" ]; then
+            USE_P12="1"
+          fi
+
+          if [ "${USE_P12}" = "1" ]; then
+            echo ">>> 检测到苹果 P12 Secrets，启动云端 P12 正式签名流程..."
+            SIGN_TMP="$(mktemp -d)"
+            trap 'rm -rf "$SIGN_TMP"' EXIT
+            printf '%s' "${APPLE_P12_BASE64}" | tr -d '\r\n ' | base64 --decode > "$SIGN_TMP/cert.p12"
+            printf '%s' "${APPLE_PROVISION_PROFILE_BASE64}" | tr -d '\r\n ' | base64 --decode > "$SIGN_TMP/main.mobileprovision"
+            WIDGET_PROF_ARGS=()
+            if [ -n "${APPLE_WIDGET_PROVISION_PROFILE_BASE64}" ]; then
+              printf '%s' "${APPLE_WIDGET_PROVISION_PROFILE_BASE64}" | tr -d '\r\n ' | base64 --decode > "$SIGN_TMP/widget.mobileprovision"
+              WIDGET_PROF_ARGS=(--widget-profile "$SIGN_TMP/widget.mobileprovision")
+            fi
+
+            IPA_NAME="HaoziMoneyHelper_v${APP_VERSION}_iOS_P12_Signed.ipa"
+            ARTIFACT_NAME="HaoziMoneyHelper_v${APP_VERSION}_iOS_P12_Signed_IPA"
+
+            P12_PASSWORD="${APPLE_P12_PASSWORD}" bash "$IOS_DIR/scripts/sign_ipa_p12.sh" \
+              --app "${APP_PATH}" \
+              --p12 "$SIGN_TMP/cert.p12" \
+              --profile "$SIGN_TMP/main.mobileprovision" \
+              "${WIDGET_PROF_ARGS[@]}" \
+              --bundle-id "${INPUT_CUSTOM_BUNDLE_ID}" \
+              --widget-mode "${INPUT_WIDGET_MODE}" \
+              --output "${IPA_NAME}"
+          else
+            echo ">>> 未配置 P12 Secrets（或已选择 unsigned），生成通用未签名 IPA..."
+            IPA_NAME="HaoziMoneyHelper_v${APP_VERSION}_iOS.ipa"
+            ARTIFACT_NAME="HaoziMoneyHelper_v${APP_VERSION}_iOS_IPA"
+            rm -rf Payload "${IPA_NAME}"
+            mkdir -p Payload
+            ditto "${APP_PATH}" "Payload/HaoziMoneyHelper.app"
+            if [ "${INPUT_WIDGET_MODE}" = "strip" ] && [ -d "Payload/HaoziMoneyHelper.app/PlugIns" ]; then
+              echo ">>> 按选择剥离 PlugIns/HaoziWidgetExtension.appex（极简纯净包）"
+              rm -rf "Payload/HaoziMoneyHelper.app/PlugIns"
+            fi
+            if [ -d "Payload/HaoziMoneyHelper.app/PlugIns/HaoziWidgetExtension.appex" ]; then
+              codesign --force --sign - --timestamp=none --entitlements "$IOS_DIR/HaoziWidgetExtension/HaoziWidgetExtension.entitlements" "Payload/HaoziMoneyHelper.app/PlugIns/HaoziWidgetExtension.appex"
+            fi
+            codesign --force --sign - --timestamp=none --entitlements "$IOS_DIR/HaoziMoneyHelper/HaoziMoneyHelper.entitlements" "Payload/HaoziMoneyHelper.app"
+            find Payload -name '.DS_Store' -delete
+            zip -qry "${IPA_NAME}" Payload
+          fi
+
+          echo "ipa_name=${IPA_NAME}" >> "$GITHUB_OUTPUT"
+          echo "artifact_name=${ARTIFACT_NAME}" >> "$GITHUB_OUTPUT"
+
+      - name: Upload IPA to Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="ipa-${{ github.run_number }}"
+          IPA="${{ steps.package.outputs.ipa_name }}"
+          if gh release view "$TAG" --repo "${{ github.repository }}" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$IPA" --clobber --repo "${{ github.repository }}"
+          else
+            gh release create "$TAG" "$IPA" --title "IPA $TAG" --notes "Automated IPA build" --repo "${{ github.repository }}"
+          fi

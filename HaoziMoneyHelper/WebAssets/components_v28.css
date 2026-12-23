@@ -1,0 +1,936 @@
+/* ============================================================================
+ * Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V5
+ * Jakub Krehel Polish: Concentric radii (seg 11=8+3, dialog 14=6+8),
+ *                      @media (hover: hover) guarded hovers, exact scale(0.96)
+ *                      press tactility, text-wrap: pretty body copy, optical
+ *                      icon stroke matching (1.5px body / 1.85px bold), pure
+ *                      neutral 0.10 media outlines, zero transition: all.
+ * @MODULE: components_v28.css — Haozi Money Helper v30.0 Flagship Craft Layer
+ * @CONSTRAINTS:
+ *   - Zero forced-specificity overrides (Track 9 Build Gate compliant)
+ *   - Zero cascade-layer directives (Track 9 Build Gate compliant)
+ *   - Byte-identical across Windows (_internal/static/) and iOS (WebAssets/)
+ * ============================================================================ */
+
+/* ============================================================================
+ * 1. Floor Gates: Viewport Clip, Optical Typography, Pretty Wrapping & SVGs
+ * ============================================================================ */
+
+html,
+body {
+  background-color: var(--hz-bg);
+  color: var(--hz-fg);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+html body h1,
+html body h2,
+html body h3,
+html body .card-title,
+html body .gcard-title {
+  font-style: normal;
+  text-wrap: balance;
+  letter-spacing: -0.015em;
+  color: var(--hz-fg);
+}
+
+/* Jakub Rule #10: text-wrap: pretty on body copy, hints, empty states & toasts */
+html body p,
+html body .form-hint,
+html body .empty-box,
+html body .wechat-guide-box,
+.hz-cmdk-empty,
+.hz-cmdk-toast {
+  text-wrap: pretty;
+}
+
+/* Precision Inline SVG Micro-Icon System — Stroke Matched to Text Weight */
+.hz-ico {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  vertical-align: -0.16em;
+  flex: 0 0 auto;
+  margin-right: 5px;
+  color: currentColor;
+  stroke-width: 1.5;
+  transition: opacity 180ms cubic-bezier(0.2, 0, 0, 1),
+              transform 180ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* Optical stroke matching: heavier 1.85px stroke beside bold headings & CTAs */
+html body h1 .hz-ico,
+html body h2 .hz-ico,
+html body h3 .hz-ico,
+html body .gcard-title .hz-ico,
+html body .card-title .hz-ico,
+html body .primary-btn .hz-ico,
+html body .ios-btn.primary .hz-ico {
+  stroke-width: 1.85;
+}
+
+.hz-ico-weather {
+  width: 15px;
+  height: 15px;
+  color: var(--hz-primary);
+}
+
+.hz-ico-up {
+  color: var(--hz-trade-up);
+}
+
+.hz-ico-down {
+  color: var(--hz-trade-down);
+}
+
+.hz-ico-warn {
+  color: #f59e0b;
+}
+
+.hz-ico-danger {
+  color: var(--hz-trade-up);
+}
+
+/* Jakub Rule #11: Pure neutral 1px inset outline on media/chart frames */
+html body figure img,
+html body .chart-frame-v30 {
+  outline: 1px solid var(--hz-media-outline, rgba(255, 255, 255, 0.10));
+  outline-offset: -1px;
+}
+
+/* Hero Financial Numerals (Editorial Focal Point) */
+html body .hero-price {
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+html body .chg-pill {
+  min-width: 72px;
+  text-align: center;
+  border-radius: var(--hz-radius-full);
+  letter-spacing: -0.01em;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Calm decorative pulsing live dots (Taste Skill Second-Wave anti-slop) */
+html body .live-dot,
+html body .status-dot,
+html body .pulse-dot {
+  animation: none;
+}
+
+/* ============================================================================
+ * 2. Windows High-Frequency Surfaces — Opaque Tonal Elevation (No Box Cages)
+ * ============================================================================ */
+
+html body .card,
+html body .panel {
+  background: var(--hz-surface);
+  border: 1px solid transparent;
+  border-radius: 10px;
+  box-shadow: var(--hz-shadow-card);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  transition: background-color 180ms cubic-bezier(0.2, 0, 0, 1),
+              border-color 180ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+html[data-oled="1"]:not([data-theme="light"]) body .card,
+html[data-oled="1"]:not([data-theme="light"]) body .panel,
+html.v1020-oled-black:not([data-theme="light"]) body .card,
+html.v1020-oled-black:not([data-theme="light"]) body .panel {
+  border-color: var(--hz-border);
+}
+
+html body .card-head {
+  padding: 15px 18px 12px;
+  border-bottom: 1px solid var(--hz-border);
+}
+
+/* Single Calibrated Satin Primary Action (Gate 49 + Jakub scale(0.96) press) */
+html body .primary-btn {
+  background: var(--btn-pri, var(--hz-primary));
+  color: var(--hz-primary-fg);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 6px;
+  font-weight: 600;
+  white-space: nowrap;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: 0 2px 8px -2px rgba(var(--q4-rgb, 37, 99, 235), 0.34),
+              inset 0 1px 0 rgba(255, 255, 255, 0.20);
+  transition: transform 110ms cubic-bezier(0.2, 0, 0, 1),
+              opacity 140ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+html body .primary-btn:active {
+  transform: scale(0.96);
+}
+
+html body .secondary-btn {
+  background: var(--hz-surface-elevated);
+  color: var(--hz-fg);
+  border: 1px solid var(--hz-border);
+  border-radius: 6px;
+  font-weight: 500;
+  white-space: nowrap;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: none;
+  transition: background-color 140ms cubic-bezier(0.2, 0, 0, 1),
+              border-color 140ms cubic-bezier(0.2, 0, 0, 1),
+              transform 110ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+html body .secondary-btn:active {
+  transform: scale(0.96);
+}
+
+html body .ghost-btn,
+html body .icon-btn {
+  border-radius: 6px;
+  color: var(--hz-fg-secondary);
+  white-space: nowrap;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: none;
+  transition: background-color 140ms cubic-bezier(0.2, 0, 0, 1),
+              color 140ms cubic-bezier(0.2, 0, 0, 1),
+              transform 110ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+html body .ghost-btn:active,
+html body .icon-btn:active {
+  transform: scale(0.96);
+}
+
+html body .v74-hub-tab,
+html body .range-tab,
+html body .wl-filter-pill,
+html body .mini-seg-btn,
+html body .hz-ov-btn {
+  border-radius: 6px;
+  border: 1px solid transparent;
+  background: var(--hz-surface-elevated);
+  color: var(--hz-fg-secondary);
+  white-space: nowrap;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: none;
+  transition: background-color 140ms cubic-bezier(0.2, 0, 0, 1),
+              color 140ms cubic-bezier(0.2, 0, 0, 1),
+              transform 110ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+html body .v74-hub-tab:active,
+html body .range-tab:active,
+html body .wl-filter-pill:active,
+html body .mini-seg-btn:active,
+html body .hz-ov-btn:active {
+  transform: scale(0.96);
+}
+
+html body .v74-hub-tab.active,
+html body .range-tab.active,
+html body .wl-filter-pill.active,
+html body .mini-seg-btn.active,
+html body .hz-ov-btn.active {
+  background: var(--hz-primary-soft, rgba(37, 99, 235, 0.15));
+  color: var(--hz-primary);
+  border-color: var(--hz-primary);
+}
+
+/* De-boxed Metric Strip (Cockpit VISUAL_DENSITY=8) */
+html body .hzv26-kv {
+  background: var(--hz-surface-elevated);
+  border: 0;
+  border-radius: 6px;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+html body .hzv26-kv-v {
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--hz-fg);
+}
+
+/* Gate 50: minmax(0, 1fr) grid hardening */
+html body #poolCardsWrap.pool-cards-grid,
+html body #liveSimCardsGrid.live-sim-grid,
+html body #aiSimSummaryCards.live-sim-grid {
+  grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+}
+
+/* Dense Quant Tables — Natural-Case Headers (Gate 54/67), Zero Box Radius */
+html body .top10-table-wrap {
+  border: 0;
+  border-top: 1px solid var(--hz-border);
+  border-radius: 0;
+  background: transparent;
+}
+
+html body .top10-table th {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--hz-fg-muted);
+  background: var(--hz-surface);
+  border-bottom: 1px solid var(--hz-border);
+}
+
+html body .top10-table tbody tr {
+  border-bottom: 1px solid var(--hz-border);
+  transition: background-color 120ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* Windows Sidebar Navigation — Quiet Tonal Pill (Gate 49: single-line) */
+html body .primary-nav .nav-item {
+  border-radius: 6px;
+  color: var(--hz-fg-secondary);
+  white-space: nowrap;
+  transition: background-color 140ms cubic-bezier(0.2, 0, 0, 1),
+              color 140ms cubic-bezier(0.2, 0, 0, 1),
+              transform 110ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+html body .primary-nav .nav-item:active {
+  transform: scale(0.98);
+}
+
+html body .primary-nav .nav-item.active {
+  background: var(--hz-primary-soft, rgba(37, 99, 235, 0.15));
+  color: var(--hz-primary);
+  box-shadow: inset 2.5px 0 0 var(--hz-primary);
+}
+
+/* ============================================================================
+ * 3. iOS High-Frequency Surfaces — Concentric Radii + Hairline Ticker Rows
+ * ============================================================================ */
+
+/* Floating Layer #1 of 3: iOS Frosted Topbar */
+html body .ios-topbar {
+  background: var(--hz-glass-bg);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  border-bottom: 1px solid var(--hz-border);
+}
+
+/* Opaque Tonal Cards (zero backdrop-filter, zero static drop-shadow soup) */
+html body .gcard,
+html body .ios-card {
+  background: var(--hz-surface);
+  border: 1px solid transparent;
+  border-radius: 16px;
+  box-shadow: var(--hz-shadow-card);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+html[data-oled="1"]:not([data-theme="light"]) body .gcard,
+html.v1020-oled-black:not([data-theme="light"]) body .gcard {
+  border-color: var(--hz-border);
+}
+
+html body .gcard-hd {
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--hz-border);
+}
+
+/* De-boxed Metric Wells inside .gcard (Dashboard Hardening) */
+html body .well {
+  background: var(--hz-surface-elevated);
+  border: 0;
+  border-radius: 8px;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+html body .well-k {
+  color: var(--hz-fg-muted);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+html body .well-v {
+  color: var(--hz-fg);
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* iOS Touch Controls — 44px Floor, Exact scale(0.96) Press, Zero Blur */
+html body .ios-btn {
+  min-height: 44px;
+  background: var(--hz-surface-elevated);
+  color: var(--hz-fg);
+  border: 1px solid var(--hz-border);
+  border-radius: 10px;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  transition: transform 110ms cubic-bezier(0.2, 0, 0, 1),
+              background-color 140ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+html body .ios-btn:active {
+  transform: scale(0.96);
+}
+
+html body .ios-btn.primary {
+  background: var(--btn-pri, var(--hz-primary));
+  color: var(--hz-primary-fg);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 3px 12px -4px rgba(var(--q4-rgb, 37, 99, 235), 0.42),
+              inset 0 1px 0 rgba(255, 255, 255, 0.20);
+}
+
+/* Jakub Rule #1 Concentric Radius: outer 11px = inner 8px + padding 3px */
+html body .seg {
+  background: var(--hz-bg);
+  border: 0;
+  border-radius: 11px;
+  padding: 3px;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+html body .seg-btn {
+  min-height: 38px;
+  border-radius: 8px;
+  color: var(--hz-fg-muted);
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background-color 150ms cubic-bezier(0.2, 0, 0, 1),
+              color 150ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+html body .seg-btn.active {
+  background: var(--hz-surface-elevated);
+  color: var(--hz-fg);
+  box-shadow: inset 0 1px 0 var(--hz-specular);
+}
+
+/* Apple Stocks / Bloomberg Hairline Ticker Rows (De-boxed .list-row) */
+html body .list-row {
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--hz-border);
+  border-radius: 0;
+  margin-bottom: 0;
+  padding: 11px 6px;
+  min-height: 54px;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  transition: background-color 120ms cubic-bezier(0.2, 0, 0, 1),
+              transform 100ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+html body .list-row:last-child {
+  border-bottom: 0;
+}
+
+html body .list-row:active {
+  transform: scale(0.985);
+  background: var(--hz-surface-hover);
+}
+
+html body .lr-title,
+html body .lr-name {
+  color: var(--hz-fg);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+html body .lr-sub {
+  color: var(--hz-fg-muted);
+  font-size: 11.5px;
+}
+
+html body .badge {
+  border-radius: var(--hz-radius-full);
+  border: 1px solid var(--hz-border);
+  background: var(--hz-surface-elevated);
+  color: var(--hz-fg-secondary);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+html body .ios-input {
+  background: var(--hz-surface-elevated);
+  border: 1px solid var(--hz-border);
+  border-radius: 10px;
+  color: var(--hz-fg);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+html body .ios-set-row {
+  border-bottom: 1px solid var(--hz-border);
+}
+
+/* Floating Layer #2 of 3: iOS Floating Bottom Tabbar */
+html body #iosTabbar.ios-float-tabbar {
+  background: var(--hz-glass-bg);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  border: 1px solid var(--hz-border);
+  box-shadow: var(--hz-shadow-float);
+}
+
+html body #iosTabbar.ios-float-tabbar button[data-tab] {
+  min-height: 44px;
+  border-radius: var(--hz-radius-full);
+  white-space: nowrap;
+  transition: color 140ms cubic-bezier(0.2, 0, 0, 1),
+              background-color 140ms cubic-bezier(0.2, 0, 0, 1),
+              transform 110ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+html body #iosTabbar.ios-float-tabbar button[data-tab]:active {
+  transform: scale(0.96);
+}
+
+html body #iosTabbar.ios-float-tabbar button[data-tab].active,
+html body #iosTabbar.ios-float-tabbar button[data-tab][aria-selected="true"] {
+  background-color: var(--hz-primary-soft, rgba(37, 99, 235, 0.15));
+  color: var(--hz-primary);
+}
+
+/* ============================================================================
+ * 4. Floating Layer #3 of 3: Global Cmd+K / Ctrl+K Command Palette
+ * ============================================================================ */
+
+@keyframes hzCmdkPop {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.hz-cmdk-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99980;
+  display: none;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 11vh 16px 24px;
+  background: rgba(5, 7, 12, 0.56);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  font-family: var(--hz-font-sans);
+}
+
+.hz-cmdk-overlay.is-open {
+  display: flex;
+}
+
+/* Jakub Rule #1 Concentric Radius: outer 14px = inner item 6px + list padding 8px */
+.hz-cmdk-dialog {
+  width: 100%;
+  max-width: 590px;
+  background: var(--hz-surface);
+  color: var(--hz-fg);
+  border: 1px solid var(--hz-border-strong);
+  border-radius: 14px;
+  box-shadow: var(--hz-shadow-float);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  animation: hzCmdkPop 150ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.hz-cmdk-head {
+  display: flex;
+  align-items: center;
+  gap: var(--hz-space-2);
+  padding: 13px var(--hz-space-4);
+  border-bottom: 1px solid var(--hz-border);
+  background: var(--hz-surface-elevated);
+}
+
+.hz-cmdk-icon {
+  flex: 0 0 auto;
+  width: 16px;
+  height: 16px;
+  color: var(--hz-primary);
+}
+
+.hz-cmdk-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: var(--hz-fg);
+  font-family: var(--hz-font-sans);
+  font-size: 14.5px;
+  line-height: 1.4;
+  outline: none;
+}
+
+.hz-cmdk-input::placeholder {
+  color: var(--hz-fg-muted);
+}
+
+.hz-cmdk-esc {
+  flex: 0 0 auto;
+  padding: 2px 7px;
+  border-radius: 5px;
+  border: 1px solid var(--hz-border-strong);
+  background: var(--hz-surface);
+  color: var(--hz-fg-muted);
+  font-family: var(--hz-font-mono);
+  font-size: 10.5px;
+  line-height: 1.35;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 120ms cubic-bezier(0.2, 0, 0, 1),
+              border-color 120ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.hz-cmdk-list {
+  max-height: 380px;
+  overflow-y: auto;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--hz-border-strong) transparent;
+}
+
+.hz-cmdk-group {
+  padding: 8px 10px 4px;
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--hz-fg-muted);
+}
+
+.hz-cmdk-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--hz-space-3);
+  padding: 9px 12px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--hz-fg);
+  text-align: left;
+  cursor: pointer;
+  font-family: var(--hz-font-sans);
+  font-size: 13px;
+  line-height: 1.35;
+  transition: background-color 110ms cubic-bezier(0.2, 0, 0, 1),
+              transform 90ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.hz-cmdk-item:active {
+  transform: scale(0.985);
+}
+
+.hz-cmdk-item.is-active {
+  background: var(--hz-primary-soft, rgba(37, 99, 235, 0.14));
+  box-shadow: inset 2.5px 0 0 var(--hz-primary);
+}
+
+.hz-cmdk-item-main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 2px;
+}
+
+.hz-cmdk-item-title {
+  font-weight: 600;
+  color: var(--hz-fg);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hz-cmdk-item-sub {
+  font-size: 11.5px;
+  color: var(--hz-fg-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hz-cmdk-kbd {
+  flex: 0 0 auto;
+  padding: 2px 7px;
+  border-radius: 5px;
+  border: 1px solid var(--hz-border);
+  background: var(--hz-surface-elevated);
+  color: var(--hz-fg-secondary);
+  font-family: var(--hz-font-mono);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.hz-cmdk-empty {
+  padding: 28px 16px;
+  text-align: center;
+  color: var(--hz-fg-muted);
+  font-size: 13px;
+}
+
+.hz-cmdk-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--hz-space-3);
+  padding: 8px 14px;
+  border-top: 1px solid var(--hz-border);
+  background: var(--hz-surface-elevated);
+  color: var(--hz-fg-muted);
+  font-size: 11.5px;
+}
+
+.hz-cmdk-hints {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* ============================================================================
+ * 5. Discoverable Sidebar Trigger Pill & Live APCA Diagnostic Toast
+ * ============================================================================ */
+
+.hz-cmdk-trigger {
+  width: calc(100% - 16px);
+  margin: 8px 8px 4px;
+  padding: 8px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  border: 1px solid var(--hz-border);
+  border-radius: 6px;
+  background: var(--hz-surface-elevated);
+  color: var(--hz-fg-muted);
+  font-family: var(--hz-font-sans);
+  font-size: 12px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color 140ms cubic-bezier(0.2, 0, 0, 1),
+              background-color 140ms cubic-bezier(0.2, 0, 0, 1),
+              color 140ms cubic-bezier(0.2, 0, 0, 1),
+              transform 100ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.hz-cmdk-trigger:active {
+  transform: scale(0.96);
+}
+
+.hz-cmdk-trigger-l {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.hz-cmdk-trigger-l svg {
+  width: 13px;
+  height: 13px;
+  flex: 0 0 auto;
+  color: var(--hz-primary);
+}
+
+.hz-cmdk-trigger kbd {
+  flex: 0 0 auto;
+  padding: 1px 6px;
+  border-radius: 5px;
+  border: 1px solid var(--hz-border-strong);
+  background: var(--hz-surface);
+  color: var(--hz-fg-secondary);
+  font-family: var(--hz-font-mono);
+  font-size: 10px;
+  line-height: 1.45;
+}
+
+.hz-cmdk-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  transform: translateX(-50%) translateY(8px);
+  z-index: 99990;
+  max-width: min(92vw, 480px);
+  padding: 10px 16px;
+  border-radius: 10px;
+  border: 1px solid var(--hz-border-strong);
+  background: var(--hz-surface-elevated);
+  color: var(--hz-fg);
+  font-family: var(--hz-font-sans);
+  font-size: 12.5px;
+  line-height: 1.45;
+  box-shadow: var(--hz-shadow-float);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 160ms cubic-bezier(0.2, 0, 0, 1),
+              transform 160ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.hz-cmdk-toast.is-show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ============================================================================
+ * 6. Jakub Better-UI Golden Rule: Hover States Strictly Inside (hover: hover)
+ *    Prevents sticky hover states after touch taps on iOS WKWebView.
+ * ============================================================================ */
+
+@media (hover: hover) and (pointer: fine) {
+  html body .primary-btn:hover {
+    opacity: 0.93;
+  }
+  html body .secondary-btn:hover {
+    background: var(--hz-surface-hover);
+    border-color: var(--hz-border-strong);
+  }
+  html body .ghost-btn:hover,
+  html body .icon-btn:hover {
+    background: var(--hz-surface-hover);
+    color: var(--hz-fg);
+  }
+  html body .v74-hub-tab:hover,
+  html body .range-tab:hover,
+  html body .wl-filter-pill:hover,
+  html body .mini-seg-btn:hover,
+  html body .hz-ov-btn:hover {
+    background: var(--hz-surface-hover);
+    color: var(--hz-fg);
+  }
+  html body .top10-table tbody tr:hover {
+    background-color: var(--hz-surface-hover);
+  }
+  html body .primary-nav .nav-item:hover {
+    background: var(--hz-surface-hover);
+    color: var(--hz-fg);
+  }
+  .hz-cmdk-esc:hover {
+    color: var(--hz-fg);
+    border-color: var(--hz-primary);
+  }
+  .hz-cmdk-item:hover {
+    background: var(--hz-primary-soft, rgba(37, 99, 235, 0.14));
+    box-shadow: inset 2.5px 0 0 var(--hz-primary);
+  }
+  .hz-cmdk-trigger:hover {
+    border-color: var(--hz-border-strong);
+    background: var(--hz-surface-hover);
+    color: var(--hz-fg);
+  }
+}
+
+/* Mobile Equal-Edges & Single-Column Hardening (< 768px) */
+@media (max-width: 768px) {
+  html body .hero-price {
+    font-size: 28px;
+  }
+  html body #poolCardsWrap.pool-cards-grid,
+  html body #liveSimCardsGrid.live-sim-grid,
+  html body #aiSimSummaryCards.live-sim-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .hz-cmdk-overlay {
+    align-items: flex-end;
+    padding: 0;
+  }
+  .hz-cmdk-dialog {
+    max-width: 100%;
+    border-radius: 16px 16px 0 0;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  .hz-cmdk-list {
+    max-height: 58vh;
+  }
+  .hz-cmdk-foot {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hz-cmdk-dialog {
+    animation: none;
+  }
+  .hz-ico,
+  .hz-cmdk-trigger,
+  .hz-cmdk-item,
+  .hz-cmdk-toast,
+  html body .card,
+  html body .panel,
+  html body .gcard,
+  html body .ios-card,
+  html body .primary-btn,
+  html body .secondary-btn,
+  html body .ghost-btn,
+  html body .icon-btn,
+  html body .ios-btn,
+  html body .list-row,
+  html body .v74-hub-tab,
+  html body .range-tab,
+  html body .wl-filter-pill,
+  html body .mini-seg-btn,
+  html body .hz-ov-btn,
+  html body .primary-nav .nav-item,
+  html body #iosTabbar.ios-float-tabbar button[data-tab] {
+    transition: none;
+  }
+}
+
+/* v31.0.5: Single-line compact K-line CYQ readout strip (zero 2-line wrap on mobile) */
+#hzpReadoutPill.hzp-ro-pill {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 6px;
+  white-space: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+  font-size: 11.5px;
+  line-height: 1.3;
+  padding: 5px 10px;
+}
+#hzpReadoutPill.hzp-ro-pill::-webkit-scrollbar {
+  display: none;
+}
+#hzpReadoutPill .hzp-ro-sep {
+  opacity: 0.45;
+  flex-shrink: 0;
+}

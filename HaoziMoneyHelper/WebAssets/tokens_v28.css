@@ -1,0 +1,292 @@
+/* ============================================================================
+ * @MODULE: tokens_v28.css — Haozi Money Helper v28.0 Unified Semantic CSS Core
+ * @RESPONSIBILITY:
+ *   Single-source-of-truth semantic design tokens (29 core --hz-* variables)
+ *   unifying Windows Desktop & iOS WKWebView across all 10 flagship skins,
+ *   light/dark modes, OLED pure-black, and CN/INTL trading color semantics.
+ * @CONSTRAINTS:
+ *   - Zero forced-specificity overrides (Track 9 Build Gate compliant)
+ *   - Zero cascade-layer directives (Track 9 Build Gate compliant)
+ *   - Byte-identical across Windows (_internal/static/) and iOS (WebAssets/)
+ * ============================================================================ */
+
+:root {
+  /* Surface Ladder (Linear-inspired restrained obsidian default) */
+  --hz-bg: #090b10;
+  --hz-surface: #11151d;
+  --hz-surface-elevated: #171c27;
+  --hz-surface-hover: #1d2432;
+
+  /* Ink Ladder (APCA target: fg >= Lc 80, muted >= Lc 60) */
+  --hz-fg: #f1f5f9;
+  --hz-fg-secondary: #cbd5e1;
+  --hz-fg-muted: #94a3b8;
+
+  /* Hairline Borders & Focus Ring (shadcn semantic convention) */
+  --hz-border: #1e2430;
+  --hz-border-strong: #2e3748;
+  --hz-ring: #3b82f6;
+
+  /* Single Primary Action Voltage */
+  --hz-primary: #2563eb;
+  --hz-primary-hover: #3b82f6;
+  --hz-primary-fg: #ffffff;
+
+  /* Isolated Trading Semantics (CN default: red-up / green-down) */
+  --hz-trade-up: #ef4444;
+  --hz-trade-down: #10b981;
+  --hz-trade-flat: #94a3b8;
+
+  /* Unified 4-Step Radius Ladder */
+  --hz-radius-sm: 6px;
+  --hz-radius-md: 8px;
+  --hz-radius-lg: 12px;
+  --hz-radius-full: 999px;
+
+  /* 4px Spacing Scale */
+  --hz-space-1: 4px;
+  --hz-space-2: 8px;
+  --hz-space-3: 12px;
+  --hz-space-4: 16px;
+  --hz-space-5: 20px;
+  --hz-space-6: 24px;
+
+  /* Typography Stack */
+  --hz-font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --hz-font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Subtle Elevation (hairline-first, minimal shadow) */
+  --hz-shadow-subtle: 0 1px 2px rgba(0, 0, 0, 0.28);
+  --hz-specular: rgba(255, 255, 255, 0.065);
+  --hz-shadow-card: 0 4px 16px rgba(0, 0, 0, 0.24), inset 0 1px 0 var(--hz-specular);
+  --hz-glass-bg: rgba(17, 21, 29, 0.82);
+  --hz-media-outline: rgba(255, 255, 255, 0.10);
+}
+
+/* ============================================================================
+ * 10 Flagship Skins — Dark Surface & Primary Accent Seed Mapping
+ * Placed BEFORE light-mode and OLED overrides so mode surfaces always win.
+ * ============================================================================ */
+
+html[data-v91-scheme="obsidian_glass"] {
+  --hz-primary: #2563eb;
+  --hz-primary-hover: #3b82f6;
+  --hz-ring: #3b82f6;
+}
+
+html[data-v91-scheme="carbon_telemetry"] {
+  --hz-bg: #0a0b0e;
+  --hz-surface: #12141a;
+  --hz-primary: #0ea5e9;
+  --hz-primary-hover: #38bdf8;
+  --hz-ring: #38bdf8;
+}
+
+html[data-v91-scheme="titanium_synth"] {
+  --hz-bg: #0d0e12;
+  --hz-surface: #161820;
+  --hz-primary: #6366f1;
+  --hz-primary-hover: #818cf8;
+  --hz-ring: #818cf8;
+}
+
+html[data-v91-scheme="neon_biosphere"] {
+  --hz-bg: #07100d;
+  --hz-surface: #0e1b16;
+  --hz-primary: #10b981;
+  --hz-primary-hover: #34d399;
+  --hz-ring: #34d399;
+}
+
+html[data-v91-scheme="aurora_neural"] {
+  --hz-bg: #090b14;
+  --hz-surface: #121629;
+  --hz-primary: #8b5cf6;
+  --hz-primary-hover: #a78bfa;
+  --hz-ring: #a78bfa;
+}
+
+html[data-v91-scheme="cyber_monolith"] {
+  --hz-bg: #08090c;
+  --hz-surface: #111319;
+  --hz-primary: #06b6d4;
+  --hz-primary-hover: #22d3ee;
+  --hz-ring: #22d3ee;
+}
+
+html[data-v91-scheme="graphite_amber"] {
+  --hz-bg: #0d0c0a;
+  --hz-surface: #171512;
+  --hz-primary: #d97706;
+  --hz-primary-hover: #f59e0b;
+  --hz-ring: #f59e0b;
+}
+
+html[data-v91-scheme="midnight_indigo"] {
+  --hz-bg: #080a14;
+  --hz-surface: #101428;
+  --hz-primary: #4f46e5;
+  --hz-primary-hover: #6366f1;
+  --hz-ring: #6366f1;
+}
+
+html[data-v91-scheme="nordic_frost"] {
+  --hz-bg: #0c1218;
+  --hz-surface: #141e27;
+  --hz-primary: #0284c7;
+  --hz-primary-hover: #38bdf8;
+  --hz-ring: #38bdf8;
+}
+
+html[data-v91-scheme="nothing_mono"] {
+  --hz-bg: #070707;
+  --hz-surface: #121212;
+  --hz-primary: #e2e8f0;
+  --hz-primary-hover: #ffffff;
+  --hz-primary-fg: #090b10;
+  --hz-ring: #e2e8f0;
+}
+
+/* ============================================================================
+ * Mode Overrides (Cascade-safe: placed AFTER 10 skins)
+ * ============================================================================ */
+
+/* OLED Pure-Black Override (dark mode only) */
+html.v1020-oled-black:not([data-theme="light"]),
+html[data-oled="1"]:not([data-theme="light"]) {
+  --hz-bg: #000000;
+  --hz-surface: #0a0c10;
+  --hz-surface-elevated: #12161f;
+  --hz-border: #1a202c;
+  --hz-specular: rgba(255, 255, 255, 0.045);
+  --hz-glass-bg: rgba(8, 10, 14, 0.88);
+}
+
+/* Light Mode Surface & Ink Override (preserves active skin --hz-primary accent) */
+html[data-theme="light"] {
+  --hz-bg: #f4f6f9;
+  --hz-surface: #ffffff;
+  --hz-surface-elevated: #f8fafc;
+  --hz-surface-hover: #eef2f6;
+  --hz-fg: #0f172a;
+  --hz-fg-secondary: #334155;
+  --hz-fg-muted: #475569;
+  --hz-border: #dbe3ec;
+  --hz-border-strong: #cbd5e1;
+  --hz-trade-up: #dc2626;
+  --hz-trade-down: #059669;
+  --hz-trade-flat: #64748b;
+  --hz-shadow-subtle: 0 1px 2px rgba(15, 23, 42, 0.06);
+  --hz-specular: rgba(255, 255, 255, 0.88);
+  --hz-shadow-card: 0 2px 10px rgba(15, 23, 42, 0.05), inset 0 1px 0 var(--hz-specular);
+  --hz-glass-bg: rgba(255, 255, 255, 0.84);
+  --hz-media-outline: rgba(0, 0, 0, 0.10);
+}
+
+/* Nothing Mono Light-Mode Primary Flip (high contrast ink-on-light) */
+html[data-theme="light"][data-v91-scheme="nothing_mono"] {
+  --hz-primary: #0f172a;
+  --hz-primary-hover: #1e293b;
+  --hz-primary-fg: #ffffff;
+  --hz-ring: #334155;
+}
+
+/* International Trading Color Flip (Green-up / Red-down) */
+html[data-color="intl"],
+html[data-color-mode="intl"] {
+  --hz-trade-up: #10b981;
+  --hz-trade-down: #ef4444;
+}
+
+html[data-theme="light"][data-color="intl"],
+html[data-theme="light"][data-color-mode="intl"] {
+  --hz-trade-up: #059669;
+  --hz-trade-down: #dc2626;
+}
+
+/* ============================================================================
+ * P0 Zero-Risk Precision Refinements (Tabular Numbers + Accessible Focus Ring)
+ * ============================================================================ */
+
+/* Zero-jitter tabular numerals across all live quotes, KPIs & portfolio tables */
+.mono,
+.hero-price,
+.chg-pill,
+.lr-px,
+.lr-chg,
+.wgc-px,
+.wgc-chg,
+.idx-px,
+.idx-chg,
+.top10-table td,
+.live-acc-metrics b,
+.ls-m b {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1, "lnum" 1;
+}
+
+/* Crisp accessible focus-visible ring (shadcn/Linear keyboard parity) */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--hz-ring);
+  outline-offset: 2px;
+}
+
+/* Semantic utility classes for P1/P2 progressive component migration */
+.hz-v28-hairline {
+  border: 1px solid var(--hz-border);
+  border-radius: var(--hz-radius-lg);
+  background: var(--hz-surface);
+}
+
+.hz-v28-pill {
+  border-radius: var(--hz-radius-full);
+}
+
+.hz-v28-num {
+  font-family: var(--hz-font-mono);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* === v31.0.9 Typography Scale SSOT, Large-Font Mode & WCAG AA Contrast === */
+:root {
+  --hz-text-xs: 11px;
+  --hz-text-sm: 12px;
+  --hz-text-base: 13.5px;
+  --hz-text-md: 15px;
+  --hz-text-lg: 17px;
+  --hz-text-xl: 20px;
+  --hz-leading-tight: 1.22;
+  --hz-leading-base: 1.42;
+}
+html.v1020-font-lg {
+  --hz-text-xs: 12.5px;
+  --hz-text-sm: 13.5px;
+  --hz-text-base: 15px;
+  --hz-text-md: 16.5px;
+  --hz-text-lg: 19px;
+  --hz-text-xl: 22px;
+}
+html.v1020-font-lg .hzv26-q-tag,
+html.v1020-font-lg .hzp-wl-badge,
+html.v1020-font-lg .hzp-pill-info,
+html.v1020-font-lg .hzp-line-tag {
+  font-size: var(--hz-text-xs);
+}
+html[data-v91-scheme="cyber_monolith"],
+html[data-v91-scheme="neon_biosphere"],
+html[data-v91-scheme="carbon_telemetry"],
+html[data-v91-scheme="graphite_amber"] {
+  --hz-primary-fg: #090b10;
+}
+.hz-num-col,
+th.hz-num-col,
+td.hz-num-col {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}

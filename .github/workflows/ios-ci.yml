@@ -1,0 +1,63 @@
+name: iOS Build & WebAssets CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-ios:
+    name: WebAssets JS + Xcode Swift 5.0 (targeted) Build
+    runs-on: macos-15
+    timeout-minutes: 25
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Locate iOS project root
+        id: paths
+        run: |
+          if [ -d "HaoziMoneyHelper.xcodeproj" ]; then
+            echo "ios_dir=." >> "$GITHUB_OUTPUT"
+          elif [ -d "ios_v1140/HaoziMoneyHelper.xcodeproj" ]; then
+            echo "ios_dir=ios_v1140" >> "$GITHUB_OUTPUT"
+          else
+            echo "Could not locate HaoziMoneyHelper.xcodeproj" >&2
+            exit 1
+          fi
+
+      - name: Setup Node.js for WebAssets JS syntax check
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Verify all WebAssets JS syntax (node --check)
+        run: |
+          IOS_DIR="${{ steps.paths.outputs.ios_dir }}"
+          for f in "$IOS_DIR"/HaoziMoneyHelper/WebAssets/*.js; do
+            echo "Checking $f"
+            node --check "$f"
+          done
+
+      - name: Select Xcode & print Swift version
+        run: |
+          xcodebuild -version
+          swift --version
+
+      - name: Build HaoziMoneyHelper (iOS Simulator, Unsigned, Swift 5.0 targeted)
+        run: |
+          IOS_DIR="${{ steps.paths.outputs.ios_dir }}"
+          xcodebuild clean build \
+            -project "$IOS_DIR/HaoziMoneyHelper.xcodeproj" \
+            -scheme HaoziMoneyHelper \
+            -destination 'generic/platform=iOS Simulator' \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            ONLY_ACTIVE_ARCH=NO \
+            SWIFT_STRICT_CONCURRENCY=targeted

@@ -1,0 +1,1129 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN" data-v114="1">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="color-scheme" content="dark light">
+  <meta name="description" content="浩子搞钱助手 — 个人趋势看盘与持仓风控助手">
+  <script src="/version_ssot.js?v=31.3.0"></script>
+<script src="/boot_theme.js?v=31.3.0"></script>
+  <title>浩子搞钱助手</title>
+  <link rel="icon" type="image/x-icon" href="/app_icon_dark.ico?v=31.3.0">
+  <link rel="stylesheet" href="/styles.css?v=31.3.0">
+  <link rel="stylesheet" href="/theme_v114.css?v=31.3.0">
+  <link rel="stylesheet" href="/haozi_purify_enhance.css?v=31.3.0">
+  <link rel="stylesheet" href="/haozi_v26_ui.css?v=31.3.0">
+  <link rel="stylesheet" href="/tokens_v28.css?v=31.3.0">
+  <link rel="stylesheet" href="/components_v28.css?v=31.3.0">
+</head>
+<body class="booting v15-clean-mode">
+  <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 19V5M4 19h16"/><path d="m7 15 4-4 3 2 5-6"/><path d="M16 7h3v3"/></symbol>
+    <symbol id="i-pulse" viewBox="0 0 24 24"><path d="M3 12h4l2.5-6 4.5 12 2.5-6H21"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 5.5v16M8 7h8M8 11h6"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06-2.83 2.83-.06-.06A1.7 1.7 0 0 0 15 19.36a1.7 1.7 0 0 0-1 .64 1.7 1.7 0 0 0-.36 1.07V21h-4v-.09A1.7 1.7 0 0 0 8.6 19.4a1.7 1.7 0 0 0-1.87.34l-.06.06-2.83-2.83.06-.06A1.7 1.7 0 0 0 4.24 15a1.7 1.7 0 0 0-.64-1 1.7 1.7 0 0 0-1.07-.36H2.5v-4h.09A1.7 1.7 0 0 0 4.2 8.6a1.7 1.7 0 0 0-.34-1.87l-.06-.06 2.83-2.83.06.06A1.7 1.7 0 0 0 8.6 4.24a1.7 1.7 0 0 0 1-.64A1.7 1.7 0 0 0 9.96 2.5V2.5h4v.09A1.7 1.7 0 0 0 15 4.2a1.7 1.7 0 0 0 1.87-.34l.06-.06 2.83 2.83-.06.06A1.7 1.7 0 0 0 19.36 8.6c.16.38.38.72.64 1 .3.3.68.43 1.07.36H21v4h-.09a1.7 1.7 0 0 0-1.51.64z"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 6v5h-5"/><path d="M19 11a7.5 7.5 0 1 0 .2 4"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.2 14.2A8 8 0 0 1 9.8 3.8 8.5 8.5 0 1 0 20.2 14.2z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7z"/></symbol>
+    <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.4 8 8 9 4.6-1 8-4 8-9V6z"/><path d="m8.5 12 2.3 2.3 4.7-5"/></symbol>
+    <symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2 4.5 14H11l-1 8 8.5-12H12z"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.3 3.9 2.5 18a2 2 0 0 0 1.8 3h15.4a2 2 0 0 0 1.8-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M7 7l1 13h8l1-13"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.2l1.1-6.2L3 9.6l6.2-.9z"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 3h7v7M21 3l-9 9"/><path d="M19 14v6H4V5h6"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+    <symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
+    <symbol id="i-power" viewBox="0 0 24 24"><path d="M12 3v9"/><path d="M18.36 6.64a9 9 0 1 1-12.73 0"/></symbol>
+    <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></symbol>
+    <symbol id="i-radar" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 12l5.5-5.5"/><path d="M12 7a5 5 0 0 1 5 5"/><circle cx="12" cy="12" r="1.4"/></symbol>
+    <symbol id="i-grip" viewBox="0 0 24 24"><circle cx="9" cy="6" r="1.5" fill="currentColor" stroke="none"/><circle cx="15" cy="6" r="1.5" fill="currentColor" stroke="none"/><circle cx="9" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="15" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="9" cy="18" r="1.5" fill="currentColor" stroke="none"/><circle cx="15" cy="18" r="1.5" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></symbol>
+    <symbol id="i-trend" viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></symbol>
+    <symbol id="i-activity" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></symbol>
+    <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/><path d="M19 3l.8 2.2L22 6l-2.2.8L19 9l-.8-2.2L16 6l2.2-.8L19 3z"/></symbol>
+  </svg>
+
+  <div id="bootScreen" class="boot-screen">
+    <div class="boot-card">
+      <img src="/logo.png?v=31.3.0" alt="浩子搞钱助手" class="boot-logo">
+      <div class="boot-title">浩子搞钱助手</div>
+      <div class="boot-sub">HAOZI WEALTH · 浩子搞钱助手 v31.0</div>
+      <div class="boot-loader"><span></span></div>
+      <div id="bootMessage" class="boot-message">正在连接行情服务…</div>
+      <button type="button" id="bootRetry" class="primary-btn boot-retry" hidden>重新连接</button>
+    </div>
+  </div>
+
+  <div class="app-shell" id="appShell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <span id="v91BrandIcon" class="v91-brand-icon" aria-hidden="true"></span><img src="/icon-dark.png?v=31.3.0" alt="浩子搞钱助手" class="brand-logo" style="display:none">
+        <div class="brand-text">
+          <strong>浩子搞钱助手</strong>
+          <span>HAOZI WEALTH</span>
+        </div>
+      </div>
+
+      <button type="button" id="hzCmdkTriggerBtn" class="hz-cmdk-trigger" onclick="window.HaoziCmdK && window.HaoziCmdK.open()" aria-label="打开全局快捷命令面板">
+        <span class="hz-cmdk-trigger-l"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><span>快捷命令 / 代码</span></span>
+        <kbd>Ctrl K</kbd>
+      </button>
+      <nav class="primary-nav v90-nav" aria-label="主导航">
+        <div class="nav-group-label">工作台</div>
+        <button type="button" class="nav-item" data-page="autopilot" id="navAutopilotBtn">
+          <svg><use href="#i-compass"/></svg><span>今日</span>
+          <span class="nav-badge" id="autopilotBadge" hidden>0</span>
+          <span class="nav-badge v74-sub-badge" id="radarBadge" hidden>0</span>
+          <span class="nav-badge v74-sub-badge" id="poolBadge" hidden>0</span>
+        </button>
+        <button type="button" class="nav-item active" data-page="analysis" id="navAnalysisBtn">
+          <svg><use href="#i-chart"/></svg><span>行情</span>
+        </button>
+        <button type="button" class="nav-item" data-page="monitor" id="navMonitorBtn">
+          <svg><use href="#i-pulse"/></svg><span>持仓</span>
+          <span class="nav-badge" id="monitorBadge" hidden>0</span>
+        </button>
+      </nav>
+
+      <div class="watchlist-head">
+        <span>我的自选</span>
+        <div class="wl-head-tools">
+          <select id="watchlistSortMode" class="v1060-wl-sort" title="自选股排序方式" aria-label="自选股排序方式">
+            <option value="default" selected>默认顺序</option>
+            <option value="smart">智能优先</option>
+            <option value="purify_leader">真龙头优先</option>
+            <option value="chg">涨跌幅</option>
+          </select>
+          <button id="wlSparkToggleBtn" type="button" class="icon-btn small wl-head-btn is-active" title="显示/隐藏自选日内分时" aria-label="切换自选日内分时" aria-pressed="true">
+            <svg><use href="#i-pulse"/></svg>
+          </button>
+          <button type="button" id="addWatchBtn" class="icon-btn small" title="添加自选" aria-label="添加自选">
+            <svg><use href="#i-plus"/></svg>
+          </button>
+        </div>
+      </div>
+      <div id="wlLiveRegion" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+      <div class="watchlist" id="watchlist">
+        <div class="watchlist-skeleton"><span></span><span></span><span></span></div>
+      </div>
+
+      <div class="sidebar-foot hz-foot-compact">
+        <div class="source-line hz-foot-row-top">
+          <span class="hz-foot-src"><i class="live-dot"></i><span id="sourceLabel">腾讯行情</span></span>
+          <span class="ver" id="sidebarVersion">v31.0</span>
+        </div>
+        <div class="sidebar-actions hz-foot-row-btns">
+          <button type="button" id="sidebarSettingsBtn" class="ghost-btn hz-foot-btn">
+            <svg><use href="#i-settings"/></svg><span>设置</span>
+          </button>
+          <button type="button" id="sidebarExitBtn" class="ghost-btn sidebar-exit-btn hz-foot-btn" title="彻底退出软件进程">
+            <svg><use href="#i-power"/></svg><span>退出</span>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+<div class="workspace">
+      <header class="topbar">
+        <div class="topbar-title">
+          <button type="button" id="sidebarToggle" class="icon-btn mobile-menu" aria-label="菜单" aria-expanded="false" aria-controls="sidebar">
+            <svg><use href="#i-menu"/></svg>
+          </button>
+          <div>
+            <div class="eyebrow" id="pageEyebrow">大盘环境与今日买卖建议</div>
+            <h1 id="pageTitle">今日</h1>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <div class="market-pill" id="marketStatus">
+            <i class="status-dot"></i><span>待同步</span>
+          </div>
+          <button id="v1856FreshnessPill" type="button" class="ghost-btn hz-fresh-pill is-live" title="行情更新状态 · 点击立即刷新"><span class="hz-fresh-dot" aria-hidden="true"></span><span id="v1856FreshnessText">实时</span></button>
+          <!-- NW4: Legacy 5-dot palette bar converged into the 10 themes entry -->
+          <div class="palette-switcher-top" id="palettePickerTop" hidden aria-hidden="true"></div>
+          <div class="v91-theme-wrap"><button id="v91ThemePickerBtn" type="button" class="secondary-btn" aria-haspopup="true" aria-expanded="false" aria-controls="v91ThemePopover" title="切换 4 套精选主题"><span>主题</span></button><div id="v91ThemePopover" class="v91-theme-popover" hidden></div></div>
+          <div class="hz-more-wrap">
+            <button id="hzTopMoreBtn" type="button" class="ghost-btn" aria-haspopup="true" aria-expanded="false" aria-controls="hzTopMorePop" title="外观偏好与连接备份"><span>更多 ▾</span></button>
+            <div id="hzTopMorePop" class="hz-more-pop" hidden>
+              <button id="themeBtn" type="button" class="ghost-btn hz-more-item" title="切换明暗主题" aria-label="切换主题"><svg><use href="#i-moon"/></svg><span>明暗切换</span></button>
+              <button id="colorModeBtn" type="button" class="ghost-btn color-mode-btn hz-more-item" title="切换涨跌配色（红涨绿跌 / 绿涨红跌）"><span id="colorModeLabel">红涨绿跌</span></button>
+              <button id="v15SseToggleBtn" type="button" class="ghost-btn v15-sse-btn hz-more-item" aria-pressed="false" title="A股盘中可选开启个股实时更新，网络波动时自动切回定时刷新"><span>盘中实时</span></button>
+              <button id="refreshBtn" type="button" class="ghost-btn hz-more-item" title="立即刷新当前行情与计算结果" aria-label="刷新"><svg><use href="#i-refresh"/></svg><span>立即刷新</span></button>
+              <button id="topbarDiagBtn" type="button" class="ghost-btn hz-more-item" title="检查行情连接状态或导出账本备份"><span>连接与备份</span></button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- v18.5.0 Unified Slim Sticky Market Pulse Ribbon: Market Weather + 3-Slot Live Rotating Indices -->
+      <section class="v60-pulse-bar" id="v60PulseBar" aria-label="大盘晴雨与核心指数轮动">
+        <button type="button" class="v60-weather-pill" id="v60WeatherPill" data-regime="caution" title="点击查看今日大盘与操作建议">
+          <div class="v60-weather-lead">
+            <span class="v60-orb" aria-hidden="true"></span>
+            <span class="v63-weather-emoji" id="v63MktIcon" aria-hidden="true"><svg class="hz-ico hz-ico-weather" viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4.2a2.4 2.4 0 0 1 3.7 1.8M6.5 1.8v1M2.9 3.6l.7.7"/><path d="M4.2 12.5h7.4a2.4 2.4 0 0 0 .3-4.8 3.2 3.2 0 0 0-6.1-.8 2.5 2.5 0 0 0-1.6 5.6Z"/></svg></span>
+            <div class="v60-weather-copy">
+              <div class="v60-weather-kicker">股票天气 · 点击查看大盘详情</div>
+              <div class="v60-weather-title" id="v60WeatherTitle">市场状态监测中…</div>
+            </div>
+          </div>
+          <div class="v60-chips num">
+            <span class="v60-chip v63-stock-chip" id="v63StockWeatherChip" hidden>个股 --</span>
+            <span class="v60-chip" id="v60ChipScore">趋势 --</span>
+            <span class="v60-chip" id="v60ChipBreadth">全市场强势占比 --</span>
+            <span class="v60-chip" id="v60ChipSlots">仓位 --</span>
+          </div>
+        </button>
+
+        <div class="v60-idx-strip" id="v60IdxStrip">
+          <div class="v60-idx-slot" data-v60-slot="0" title="固定主锚：上证指数（双击或点名称看 K 线）">
+            <div class="v60-idx-head"><span class="v60-idx-name" id="v60S0Name" title="点击查看该指数 K 线">上证指数</span><span class="v60-slot-tag">主锚</span></div>
+            <div class="v60-idx-body num" id="v60S0Body"><span class="v60-idx-px" id="v60S0Px">--</span><span class="v60-idx-pct" id="v60S0Pct">--</span></div>
+          </div>
+          <div class="v60-idx-slot" data-v60-slot="1" title="创业板指 ↔ 科创50（悬停暂停 · 点击切换 · 双击或点名称看 K 线）">
+            <div class="v60-idx-head"><span class="v60-idx-name" id="v60S1Name" title="点击查看该指数 K 线">创业板指</span><span class="v60-slot-tag">创·科</span></div>
+            <div class="v60-idx-body num" id="v60S1Body"><span class="v60-idx-px" id="v60S1Px">--</span><span class="v60-idx-pct" id="v60S1Pct">--</span></div>
+            <div class="v60-slot-prog"><div class="v60-slot-bar"></div></div>
+          </div>
+          <div class="v60-idx-slot" data-v60-slot="2" title="沪深300 ↔ 深证成指 ↔ 恒生科技 ↔ 纳斯达克（悬停暂停 · 点击切换 · 双击或点名称看 K 线）">
+            <div class="v60-idx-head"><span class="v60-idx-name" id="v60S2Name" title="点击查看该指数 K 线">沪深300</span><span class="v60-slot-tag">宽基</span></div>
+            <div class="v60-idx-body num" id="v60S2Body"><span class="v60-idx-px" id="v60S2Px">--</span><span class="v60-idx-pct" id="v60S2Pct">--</span></div>
+            <div class="v60-slot-prog"><div class="v60-slot-bar"></div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- NW3: A-Share Execution Window & Lot-Size Calculator Bar -->
+      <section id="v1020ExecWindowBar" class="v1020-exec-bar" aria-label="A股执行窗口与整手计算器"></section>
+
+      <main class="main-content">
+        <section id="page-analysis" class="page">
+          <div class="card security-card">
+            <div class="security-search-row">
+              <div class="search-wrap">
+                <div class="search-box">
+                  <svg class="search-icon"><use href="#i-search"/></svg>
+                  <input id="symbolSearch" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="searchResults" placeholder="输入股票/加密名称或代码，如 贵州茅台 / 600519 / NVDA / 00700 / BTC" autocomplete="off" spellcheck="false" aria-label="搜索标的">
+                  <kbd>/</kbd>
+                </div>
+                <div id="searchResults" class="search-results" hidden></div>
+              </div>
+              <div class="quick-tags" id="quickTags"></div>
+            </div>
+
+            <div class="security-main">
+              <div class="security-identity">
+                <span class="asset-badge" id="assetBadge">--</span>
+                <div class="identity-text">
+                  <h2 id="securityName">选择标的</h2>
+                  <div class="identity-meta">
+                    <span id="securityCode">输入代码或名称开始</span>
+                    <span class="dot-sep">·</span>
+                    <span id="securityMarket">--</span>
+                  </div>
+                </div>
+                <button type="button" id="watchStar" class="icon-btn star-btn" title="加入自选" aria-label="加入自选">
+                  <svg><use href="#i-star"/></svg>
+                </button>
+                <button id="v15QuoteQuickBuyBtn" type="button" class="v15-quick-buy-btn" title="按当前价格记一笔买入并自动开启止损跟踪">+ 记买入</button>
+              </div>
+              <div class="v14-smart-banner" id="v14SmartBanner" data-urgency="normal" hidden>
+                <div class="v14-smart-head">
+                  <span class="v14-smart-badge" id="v14SmartBadge">空仓观望</span>
+                  <span class="v14-smart-weather-pill" id="v14SmartWeatherPill" hidden></span>
+                </div>
+                <strong class="v14-smart-headline" id="v14SmartHeadline">等待信号加载</strong>
+                <div class="v14-smart-reason" id="v14SmartReason"></div>
+                <div class="v14-smart-defense" id="v14SmartDefense"></div>
+              </div>
+              <div class="security-quote apple-hero-quote">
+                <div class="hero-price-block">
+                  <div class="quote-price" id="securityPrice" data-quote-code="" data-quote-field="price">--</div>
+                  <div class="quote-change-pill" id="securityChange" data-quote-code="" data-quote-field="pct">--</div>
+                </div>
+                <div class="hero-quote-meta">
+                  <div class="quote-ohlc-strip" id="securityOhlc"></div>
+                  <div class="quote-time" id="securityTime"><span class="quote-time-txt" data-quote-code="" data-quote-field="time">等待数据</span></div>
+                </div>
+              </div>
+              <div class="hero-middle" id="heroMiddle">
+                <div class="hero-facts" id="heroFacts"></div>
+                <div class="hero-tags" id="heroTags"></div>
+                <div class="hero-summary" id="heroSummary" hidden></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="empty-card card" id="analysisEmpty">
+            <div class="empty-icon"><svg><use href="#i-chart"/></svg></div>
+            <h3>正在准备行情数据</h3>
+            <p>选择标的与区间后，系统将计算历史交易点、胜率与最大回撤。</p>
+          </div>
+
+          <div id="analysisBody" class="analysis-body" hidden>
+            <div id="radarStopBanner" class="card radar-sync-banner" hidden>
+              <div class="radar-sync-banner-left">
+                <span class="radar-sync-pill"><svg><use href="#i-radar"/></svg>趋势选股同源止损</span>
+                <div id="radarStopBannerText" class="radar-sync-banner-text">当前已启用双核驭波动态风控止损线（与趋势选股同源）</div>
+              </div>
+              <button type="button" id="radarStopBannerDismiss" class="ghost-btn">切回默认止损宽度</button>
+            </div>
+<div class="analysis-grid hz-analysis-top-grid">
+              <div class="card chart-card v74-unified-chart-card">
+                <div class="card-head chart-head">
+                  <div>
+                    <h2>K线走势</h2>
+                    <p id="chartSubtitle">--</p>
+                  </div>
+                  <div class="v74-chart-controls">
+                    <div class="hz-overlay-seg v94-cm-seg" id="v94ChartModeSeg" role="group" aria-label="K线、分时与收益切换">
+                      <button type="button" class="hz-ov-btn active" data-cmode="kline">K线</button>
+                      <button type="button" class="hz-ov-btn" data-cmode="intraday">分时</button>
+                      <button type="button" class="hz-ov-btn" data-cmode="equity">收益</button>
+                    </div>
+                    <div class="range-tabs hz-period-seg" id="rangeTabs" role="tablist" aria-label="策略与K线统一时间段">
+                      <button type="button" class="range-tab" data-range="3m" role="tab" aria-selected="false">3月</button>
+                      <button type="button" class="range-tab" data-range="6m" role="tab" aria-selected="false">6月</button>
+                      <button type="button" class="range-tab active" data-range="1y" role="tab" aria-selected="true">1年</button>
+                      <button type="button" class="range-tab" data-range="2y" role="tab" aria-selected="false">2年</button>
+                      <button type="button" class="range-tab" data-range="3y" role="tab" aria-selected="false">3年</button>
+                      <button type="button" class="range-tab" data-range="all" role="tab" aria-selected="false">全部</button>
+                      <button type="button" class="range-tab" data-range="custom" role="tab" aria-selected="false">自定义</button>
+                    </div>
+                    <div class="hz-overlay-seg" id="klineOverlaySeg" role="group" aria-label="均线显示切换">
+                      <button type="button" class="hz-ov-btn active" data-overlay="ma">均线</button>
+                      <button type="button" class="hz-ov-btn" data-overlay="clean">纯净K</button>
+                    </div>
+                    <div class="hz-overlay-seg" id="klineSignalSeg" role="group" aria-label="买卖点密度模式">
+                      <button type="button" class="hz-ov-btn active" data-sigmode="auto" title="缩放自适应：全景精简圆点，放大自动显示买卖标签">智能标</button>
+                      <button type="button" class="hz-ov-btn" data-sigmode="full" title="显示全部买卖标签">全显</button>
+                      <button type="button" class="hz-ov-btn" data-sigmode="hide" title="隐藏买卖点专注看K线">隐藏</button>
+                    </div>
+                    <button type="button" class="hz-ov-btn hz-range-stat-btn" id="btnKlineRangeStat" aria-pressed="false" title="点击开启拖拽拉选区间测算（也可随时按住 Shift 在日K图上拖拽选区）">区间测算</button>
+                  </div>
+                </div>
+                <div class="custom-range hz-custom-popover" id="customRange" hidden>
+                  <label>开始日期 <input type="date" id="customStart" min="1990-01-01"></label>
+                  <span class="range-arrow">→</span>
+                  <label>结束日期 <input type="date" id="customEnd" min="1990-01-01"></label>
+                  <button type="button" id="applyCustomRange" class="secondary-btn">应用区间</button>
+                </div>
+                <div class="hz-kline-readout" id="klineReadout">
+                  <span class="ro-hint">移动鼠标查看每日开高收低、MA5/10/20/60 均线与成交量</span>
+                </div>
+                <div class="chart-legend v74-compact-legend">
+                  <span><i class="legend-line ma5"></i>MA5</span>
+                  <span><i class="legend-line ma10"></i>MA10</span>
+                  <span><i class="legend-line ma20"></i>MA20</span>
+                  <span><i class="legend-line ma60"></i>MA60</span>
+                  <span><i class="legend-line brk"></i>突破位</span>
+                  <span><i class="legend-line stop"></i>止损线</span>
+                  <span><i class="legend-dot buy"></i>买</span>
+                  <span><i class="legend-dot sell"></i>卖</span>
+                </div>
+                <div class="hz-kline-stage">
+                  <div class="hz-kline-progress" id="klineLoadingBar" hidden></div>
+                  <div id="klineChart" class="kline-chart"></div>
+                  <div id="v94IntradayInline" class="v94-intraday-inline" hidden><div class="v94-intra-bar"><span id="v94IntraSub">今日实时分时 · 昨收基准</span><button type="button" class="ghost-btn sm" id="v94IntraRefreshBtn">刷新分时</button></div><div id="v94IntradayMount"></div></div>
+                  <div id="v11EquityInline" class="v11-equity-inline" hidden><div class="v94-intra-bar"><span id="v11EquitySub">全仓收益 · 策略净值 vs 一直持仓对比</span><span id="v11EquityFootMirror" class="v11-eq-foot-inline"></span></div><div id="v11EquityMount" class="v11-equity-mount"></div></div>
+                  <button type="button" class="hz-kline-reset-fab" id="klineResetViewBtn" hidden title="恢复当前策略周期全景">回到最新 · 全景 ⇥</button>
+                </div>
+                <div class="hz-strat-bench" id="hzStrategyBenchStrip" role="group" aria-label="区间策略收益对比与切换"></div>
+                <div class="chart-foot" id="chartFoot"></div>
+              </div>
+
+              <aside class="card hz-altitude-card" id="hzWinAltitudeCard" aria-label="一图看懂精密起飞海拔仪"></aside>
+            </div>
+
+            <div class="lower-grid hz-lower-pair">
+              <div class="card trades-card" id="hzWinTradesCard">
+                <div class="card-head">
+                  <div>
+                    <h2>逐笔交易明细</h2>
+                    <p id="tradesSubtitle">出信号后次日开盘成交，已扣除手续费与成交差价</p>
+                  </div>
+                  <div class="card-head-actions">
+                    <div class="hz-overlay-seg" id="tradeFilterSeg" role="group" aria-label="盈亏筛选">
+                      <button type="button" class="hz-ov-btn active" data-tfilter="all">全部</button>
+                      <button type="button" class="hz-ov-btn" data-tfilter="win">盈利</button>
+                      <button type="button" class="hz-ov-btn" data-tfilter="loss">亏损</button>
+                    </div>
+                    <button type="button" id="myTradesBtn" class="secondary-btn" title="记录你真实买卖这只股票的价格和股数，和 AI 策略收益做对照复盘">我的实盘对照</button>
+                    <button type="button" id="exportBtn" class="secondary-btn">
+                      <svg><use href="#i-download"/></svg><span>导出 CSV</span>
+                    </button>
+                  </div>
+                </div>
+                <div class="trades-table-wrap">
+                  <table class="trades-table">
+                    <thead>
+                      <tr>
+                        <th>#</th><th>买入日</th><th>买入价</th><th>卖出日</th><th>卖出价</th>
+                        <th>持有</th><th>净收益</th><th>盈亏</th><th>离场原因</th><th></th>
+                      </tr>
+                    </thead>
+                    <tbody id="tradesBody"></tbody>
+                  </table>
+                  <div id="tradesEmpty" class="table-empty" hidden>所选区间内没有触发交易</div>
+                </div>
+                <div class="table-foot">
+                  <span id="tradesFoot"></span>
+                  <span>点击「定位」可在K线上高亮该笔交易</span>
+                </div>
+              </div>
+
+              <div class="card equity-card" id="hzWinEquityCard">
+                <div class="card-head">
+                  <div>
+                    <h2>策略净值曲线</h2>
+                    <p>主题色实线：指标策略 · 琥珀虚线：一直持仓</p>
+                  </div>
+                </div>
+                <div id="equityChart" class="equity-chart"></div>
+                <div class="equity-foot" id="equityFoot"></div>
+              </div>
+            </div>
+
+            <div class="card toolbar-card v74-slim-toolbar">
+              <div class="toolbar-main">
+                <div class="v74-toolbar-left">
+                  <label class="select-label">策略方式
+                    <select id="modeSelect" aria-label="选择策略模式">
+                      <option value="auto_best" selected>智选推荐（自动优选 · 默认）</option>
+                      <option value="s1_vol_tgt">双核驭波（默认主力 · MA50均线 + 分板大盘环境过滤 + 20日下行控仓 45%~100%）</option>
+                      <option value="d14a">磐石稳趋（分批止盈 / -7%硬底 / 大盘3日走弱保护）</option>
+                      <option value="v3_b">长风捕龙（半年线趋势 + 双指数确认 + 100%/30%翻倍利润锁）</option>
+                    </select>
+                  </label>
+                  <span class="v74-range-pill" id="toolbarRangeBadge" title="当前策略与K线同步时间段">当前区间：近1年</span>
+                </div>
+                <div class="toolbar-right">
+                  <button type="button" id="paramsBtn" class="secondary-btn">
+                    <svg><use href="#i-settings"/></svg><span>策略参数</span>
+                  </button>
+                  <button type="button" id="runBtn" class="primary-btn">
+                    <svg><use href="#i-play"/></svg><span>重新计算</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="kpi-grid hz-kpi-core4" id="kpiGrid" hidden></div>
+
+            <div class="card signal-card hz-action-card">
+              <div id="signalContent"></div>
+            </div>
+
+            <details class="card hz-fold-section" id="hzWinProDrawer" open>
+              <summary class="hz-fold-summary">
+                <span class="hz-fold-title">策略 5 维历史体检与核心量化因子（RSRS / 风险指标 / 抗跌测试）</span>
+                <span class="hz-fold-meta" id="hzWinProSummaryMeta">收起 ▴</span>
+              </summary>
+              <div class="hz-fold-body">
+                <div id="hzWinProWeatherSlot" hidden></div>
+                <div id="hzWinProReadinessSlot"></div>
+                <div id="hzWinProParamsSlot"></div>
+                <div id="stressTestPanel" class="card hz-stress-inner" hidden></div>
+              </div>
+            </details>
+
+            <details class="v73-fold-card v11-r11-hidden" id="intradayFold" hidden>
+              <summary>展开今日实时分时走势（按需查看，保持首屏清爽）</summary>
+              <div class="card chart-card intraday-card" style="margin-top:10px;">
+                <div class="card-head chart-head">
+                  <div>
+                    <h2>分时走势</h2>
+                    <p id="intradaySub">今日分时 · 昨收基准</p>
+                  </div>
+                  <button id="intradayRefresh" class="ghost-btn" type="button">刷新分时</button>
+                </div>
+                <div id="intradayChart" class="kline-chart"></div>
+              </div>
+            </details>
+
+            <!-- v18.5.0 Phase 2: Removed redundant regimeCard, v5Card, v6PortfolioCard, top10Card -->
+            <div class="warnings" id="warnings"></div>
+          </div>
+        </section>
+
+        <section id="page-pool" class="page" hidden>
+          <div class="v74-decision-hub-bar v90-seg2" role="tablist" aria-label="今日与选股">
+            <button type="button" class="v74-hub-tab" data-hub-page="autopilot" role="tab" aria-selected="false">今日建议</button>
+            <button type="button" class="v74-hub-tab active" data-hub-page="pool" role="tab" aria-selected="true">选股漏斗</button>
+            <button type="button" class="v74-hub-tab" data-hub-page="aisim" role="tab" aria-selected="false">模拟演练</button>
+          </div>
+          <div class="v11-radar-subnav" id="v11RadarSubnavPool" role="tablist" aria-label="选股雷达子视图" hidden>
+            <button type="button" class="v11-radar-pill" data-r11-radar-tab="a_top20" role="tab" aria-selected="false">A股趋势 Top 20</button>
+            <button type="button" class="v11-radar-pill active" data-r11-radar-tab="pool_scan" role="tab" aria-selected="true">多策略同步信号</button>
+            <button type="button" class="v11-radar-pill" data-r11-radar-tab="pool_tracker" role="tab" aria-selected="false">历史信号回顾</button>
+          </div>
+          <div id="v23ScreenerRoot" class="v23-scr-shell" aria-label="v27.0 组合选股"></div>
+          <div class="card pool-hero">
+            <div class="pool-hero-left">
+              <div class="pool-kicker">沪深A股多策略筛选 · 5000+ 全市场筛选池 · 后台空闲自动更新</div>
+              <h2>智能选股</h2>
+              <p>每日自动筛选趋势走强且回踩到位的标的，过滤高波动追高与低活跃弱势股，呈现今日买点与蓄势机会。</p>
+              <div class="pool-meta-line">
+                <span id="poolUpdatedAt">正在同步今日结论</span>
+                <span class="dot-sep">·</span>
+                <span id="poolSummaryCounts">准备就绪</span>
+              </div>
+              <div id="poolProgressWrap" class="pool-progress-wrap" hidden>
+                <div class="pool-progress-bar"><i id="poolProgressFill" style="width:0%"></i></div>
+                <span id="poolProgressText">正在后台智能扫描…</span>
+              </div>
+              <div class="mini-seg" id="poolViewTabs" style="margin-top:12px;">
+                <button type="button" class="mini-seg-btn active" data-pool-view="scan">今日精选</button>
+                <button type="button" class="mini-seg-btn" data-pool-view="tracker">历史验真</button>
+              </div>
+            </div>
+            <div class="pool-hero-controls">
+              <button id="poolToggleTrackerBtn" type="button" class="secondary-btn"><span>历史验真</span></button>
+              <button type="button" id="poolScanBtn" class="primary-btn">
+                <svg><use href="#i-refresh"/></svg><span>重新扫描</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="poolTrackerPanel" hidden>
+            <div class="card" style="margin-bottom:14px;">
+              <div class="card-head" style="flex-wrap:wrap;gap:12px;">
+                <div>
+                  <h2>历史股票池实战追踪</h2>
+                  <p id="poolTrackerSummary">每次扫描自动记录前 20 只结果；支持一键按当时历史数据还原 30/60/90 天前的选股结果，并追踪至今真实涨跌</p>
+                </div>
+                <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+                  <button type="button" class="secondary-btn" data-pool-backfill="30">回溯 30 天前</button>
+                  <button type="button" class="secondary-btn" data-pool-backfill="60">回溯 60 天前</button>
+                  <button type="button" class="secondary-btn" data-pool-backfill="90">回溯 90 天前</button>
+                  <button type="button" id="poolTrackerRefreshBtn" class="primary-btn"><svg><use href="#i-refresh"/></svg><span>刷新最新盈亏</span></button>
+                </div>
+              </div>
+              <div id="poolTrackerBfProg" hidden style="margin-top:10px;font-size:12px;color:var(--teal-2);"></div>
+              <div id="poolTrackerKpiRow" class="pool-tracker-kpis" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:12px;"></div>
+            </div>
+            <div id="poolTrackerListWrap"></div>
+          </div>
+
+          <div id="poolScanView">
+          <div class="pool-toolbar-row">
+            <div class="pool-filter-bar" id="poolFilterBar">
+              <button type="button" class="pool-filter-pill active" data-filter="all">全部精选</button>
+              <button type="button" class="pool-filter-pill hot" data-filter="actionable">今日新买点</button>
+              <button type="button" class="pool-filter-pill" data-filter="near_buy">临近观察</button>
+            </div>
+            <div class="pool-search-tools">
+
+              <input id="poolSearchInput" class="pool-search-input" type="text" placeholder="搜索代码或名称…" autocomplete="off" aria-label="搜索标的池代码或名称">
+            </div>
+          </div>
+
+          <div id="poolCardsWrap" class="pool-cards-grid">
+            <div class="card pool-loading-card">正在获取标的并逐一扫描，结果将陆续显示…</div>
+          </div>
+          <div id="poolCardsMoreWrap" class="pool-more-wrap" hidden>
+            <button type="button" id="poolCardsMoreBtn" class="secondary-btn">展开更多机会卡片</button>
+          </div>
+
+          <div class="card pool-table-card" hidden>
+            <div class="card-head">
+              <div>
+                <h2 id="poolTableTitle">精选股票池明细（主攻 + 防守双策略）</h2>
+                <p>支持按上方搜索框与类型实时过滤 · 与今日组合选股同口径 · 点击标的可直接跳转至对应最优策略 K 线</p>
+              </div>
+              <div class="mini-seg" id="poolSortSeg" title="切换全景明细表排序依据">
+                <button type="button" class="mini-seg-btn active" data-pool-sort="default">综合优先</button>
+                <button type="button" class="mini-seg-btn" data-pool-sort="causal">实时强弱分</button>
+                <button type="button" class="mini-seg-btn" data-pool-sort="return">区间收益</button>
+                <button type="button" class="mini-seg-btn" data-pool-sort="win">胜率</button>
+              </div>
+            </div>
+            <div id="poolFullTableWrap" class="top10-table-wrap"></div>
+            <div id="poolTableMoreWrap" class="pool-more-wrap" hidden>
+              <button type="button" id="poolTableMoreBtn" class="secondary-btn">显示更多标的</button>
+            </div>
+          </div>
+          </div>
+        </section>
+
+        <section id="page-aisim" class="page" hidden>
+          <div class="v74-decision-hub-bar v90-seg2" role="tablist" aria-label="今日与模拟演练">
+            <button type="button" class="v74-hub-tab" data-hub-page="autopilot" role="tab" aria-selected="false">今日建议</button>
+            <button type="button" class="v74-hub-tab" data-hub-page="pool" role="tab" aria-selected="false">选股漏斗</button>
+            <button type="button" class="v74-hub-tab active" data-hub-page="aisim" role="tab" aria-selected="true">模拟演练</button>
+          </div>
+          <div class="v15-sim-banner" role="note" style="margin-bottom:12px;">虚拟资金演练 · 自动同步「今日」双策略配置，不影响真实持仓账本。</div>
+          <div class="card pool-hero">
+            <div class="pool-hero-left">
+              <div class="pool-kicker">与今日选股共用同一套规则 · 纯虚拟资金</div>
+              <h2>组合模拟演练</h2>
+              <p>与「今日」1:1 同步最新 U1 双核策略（精选最多 4 只 · 支持方案 1 国债泊车 / 方案 2 75/25 稳健杠铃 · 严格 T+1 与真实税费）。</p>
+              <div class="mini-seg" id="simModeTabs" style="margin-top:10px;">
+                <button type="button" class="mini-seg-btn active" data-sim-tab="live">实时模拟盘</button>
+                <button type="button" class="mini-seg-btn" data-sim-tab="hist" title="用历史真实行情逐日推演策略表现，严格按当时可见数据计算">历史推演</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 1: 实时模拟盘（纯实时虚拟跟踪） -->
+          <div id="liveSimPanel">
+            <div class="card pool-hero" style="margin-bottom:14px;">
+              <div class="pool-hero-left">
+                <div class="monitor-status-badge stopped" id="liveSimStatusBadge"><i></i><span>实时模拟盘已暂停</span></div>
+                <div class="pool-meta-line" id="liveSimMetaLine" style="margin-top:8px;">纯虚拟资金实时跟踪 · 账本保存在本机，重启不丢失</div>
+                <div class="pool-meta-line" id="liveSimSummaryLine" style="color:var(--muted);">--</div>
+                <div id="liveSimProgWrap" hidden style="margin-top:8px;max-width:460px;">
+                  <div style="height:6px;background:rgba(148,163,184,0.18);border-radius:999px;overflow:hidden;">
+                    <div id="liveSimProgFill" style="height:100%;width:8%;background:linear-gradient(90deg,var(--teal),var(--teal-2));transition:width .25s ease;"></div>
+                  </div>
+                </div>
+              </div>
+              <div class="pool-hero-controls">
+                <select id="liveSimCapital" class="sim-select" title="初始模拟本金" aria-label="初始模拟本金">
+                  <option value="100000">10万本金</option>
+                  <option value="200000">20万本金</option>
+                  <option value="500000">50万本金</option>
+                  <option value="1000000" selected>100万本金</option>
+                </select>
+                <select id="liveSimInterval" class="sim-select" hidden title="自动检查周期" aria-label="自动检查周期">
+                  <option value="180" selected>每3分钟</option>
+                  <option value="300">每5分钟</option>
+                  <option value="600">每10分钟</option>
+                </select>
+                <button type="button" id="liveSimToggleBtn" class="primary-btn"><svg><use href="#i-play"/></svg><span>开启自动跟踪</span></button>
+                <button type="button" id="liveSimRunOnceBtn" class="secondary-btn"><svg><use href="#i-refresh"/></svg><span>立即同步今日信号</span></button>
+                <button type="button" id="liveSimResetBtn" class="secondary-btn"><span>重置账户</span></button>
+                <button type="button" id="liveSimExportCsvBtn" class="secondary-btn"><svg><use href="#i-download"/></svg><span>导出CSV</span></button>
+              </div>
+            </div>
+
+            <div id="liveSimCardsGrid" class="live-sim-grid" style="margin-bottom:14px;"></div>
+
+            <div class="card" style="margin-bottom:14px;">
+              <div class="card-head">
+                <div><h2>实时模拟盘收益曲线（对比股票池等权基准）</h2><p>记录智能趋势组合与股票池平均收益的累计走势对比</p></div>
+              </div>
+              <div id="liveSimNavChart" style="height:260px;width:100%;"></div>
+            </div>
+
+            <div class="sim-detail-grid" style="margin-bottom:14px;">
+              <div class="card">
+                <div class="card-head"><div><h2>今日实时信号</h2><p id="liveSimSigSub">--</p></div></div>
+                <div id="liveSimSignalsWrap" class="top10-table-wrap"></div>
+              </div>
+              <div class="card">
+                <div class="card-head"><div><h2>运行日志</h2><p id="liveSimLogSub">--</p></div></div>
+                <div id="liveSimLogsWrap" class="top10-table-wrap"></div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <div><h2>模拟盘成交明细（点击股票直达K线图）</h2><p id="liveSimTradeSub">--</p></div>
+                <div class="mini-seg" id="liveSimStratFilter" hidden></div>
+              </div>
+              <div id="liveSimTradeWrap" class="top10-table-wrap"></div>
+            </div>
+          </div>
+
+          <!-- TAB 2: 历史推演（U1 组合历史赚钱能力验证 · 支持随时停止） -->
+          <div id="histSimPanel" hidden>
+            <div class="card pool-hero" style="margin-bottom:14px;">
+              <div class="pool-hero-left">
+                <div class="pool-meta-line" id="aiSimMetaLine">选择区间并点击「开始历史推演」，直接用「今日」同款智能选股规则逐日推演组合收益与波动</div>
+              </div>
+              <div class="pool-hero-controls">
+                <select id="aiSimRange" class="sim-select" title="历史推演区间" aria-label="历史推演区间">
+                  <option value="90">近3月</option>
+                  <option value="180">近6月</option>
+                  <option value="365" selected>近1年</option>
+                  <option value="730">近2年</option>
+                </select>
+                <input type="date" id="aiSimStartDate" min="2020-01-01" class="sim-select" hidden aria-label="推演起始日期">
+                <select id="aiSimCapital" class="sim-select" title="推演初始本金" aria-label="推演初始本金">
+                  <option value="100000">10万本金</option>
+                  <option value="500000">50万本金</option>
+                  <option value="1000000" selected>100万本金</option>
+                </select>
+                <button type="button" id="aiSimRunBtn" class="primary-btn"><svg><use href="#i-play"/></svg><span>开始历史推演</span></button>
+                <button type="button" id="aiSimStopBtn" class="secondary-btn" hidden style="border-color:rgba(248,113,113,0.45);color:#f87171;"><span>停止推演</span></button>
+                <button type="button" id="aiSimExportCsvBtn" class="secondary-btn" disabled><svg><use href="#i-download"/></svg><span>导出CSV</span></button>
+              </div>
+            </div>
+
+            <div id="aiSimStatusCard" class="card" style="text-align:center;padding:28px;color:var(--muted);">
+              点击「开始历史推演」，直接基于最新 U1 双核精选规则（最多 4 只）按真实历史行情逐日回放收益与回撤，随时可停止。
+            </div>
+
+            <div id="aiSimBody" hidden>
+              <div id="aiSimSummaryCards" class="live-sim-grid" style="margin-bottom:14px;"></div>
+
+              <div class="card" style="margin-bottom:14px;">
+                <div class="card-head">
+                  <div><h2>智能趋势组合历史收益曲线（对比股票池平均走势）</h2><p id="aiSimChartSub">--</p></div>
+                </div>
+                <div id="aiSimNavChart" style="height:300px;width:100%;"></div>
+              </div>
+
+              <div class="card" style="margin-bottom:14px;">
+                <div class="card-head">
+                  <div><h2 id="aiSimDetailTitle">期末持仓与历史成交明细</h2><p id="aiSimDetailSub">--</p></div>
+                </div>
+                <h3 class="sim-subhead">期末模拟持仓</h3>
+                <div id="aiSimPosWrap" class="top10-table-wrap" style="margin-bottom:14px;"></div>
+                <h3 class="sim-subhead">完整历史成交记录（点击股票直达 K 线图）</h3>
+                <div id="aiSimTradeWrap" class="top10-table-wrap"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="page-monitor" class="page" hidden>
+          <div class="v74-decision-hub-bar v90-risk-bar" role="tablist" aria-label="持仓">
+            <button type="button" class="v74-hub-tab active" data-hub-page="monitor" role="tab" aria-selected="true">我的持仓</button>
+            <div class="v11-monitor-ops">
+              <button type="button" id="v1060MonitorCsvBtn" class="ghost-btn v11-ops-btn" title="导入券商交割单，对比策略信号基准价做执行纪律体检">交割单体检</button>
+              <button type="button" id="v1060MonitorJournalBtn" class="ghost-btn v11-ops-btn" title="记录买卖心得与情绪标签，自动诊断失血习惯">复盘日记</button>
+              <button type="button" id="v1020MonitorCashflowBtn" class="ghost-btn v11-ops-btn" title="记录平时转入或转出的资金，自动剔除加减钱影响，算出真实投资收益率">记录转入/转出</button>
+            </div>
+          </div>
+          <div id="v15HoldingsRoot" class="v15-shell" aria-label="我的持仓"></div>
+          <div id="hzWinRiskShield" class="card v11-risk-shield" aria-label="持仓安全盾"></div>
+          <div class="card monitor-hero">
+            <div class="monitor-hero-left">
+              <div class="monitor-status-badge stopped" id="monitorStatusBadge">
+                <i></i><span>监控已停止</span>
+              </div>
+              <h2>把收盘信号，变成可执行的提醒</h2>
+              <p>后台定时关注自选行情，仅在空仓出现买点、持仓出现卖点时提醒；盘前与休市自动降低频率。</p>
+              <div class="monitor-hero-meta">
+                <span><svg><use href="#i-clock"/></svg><b id="monitorLastCheck">尚未检查</b></span>
+                <span><svg><use href="#i-refresh"/></svg><b id="monitorNextCheck">--</b></span>
+              </div>
+            </div>
+            <div class="monitor-controls">
+              <label class="select-label">刷新间隔
+                <select id="monitorInterval" aria-label="监控刷新周期">
+                  <option value="15">15 秒</option>
+                  <option value="30" selected>30 秒</option>
+                  <option value="60">60 秒</option>
+                  <option value="120">2 分钟</option>
+                  <option value="300">5 分钟</option>
+                  <option value="600">10 分钟</option>
+                </select>
+              </label>
+              <div class="monitor-btn-row">
+                <button type="button" id="monitorToggleBtn" class="primary-btn">
+                  <svg><use href="#i-play"/></svg><span>启动监控</span>
+                </button>
+                <button type="button" id="checkNowBtn" class="secondary-btn" disabled>
+                  <svg><use href="#i-refresh"/></svg><span>立即检查</span>
+                </button>
+              </div>
+              <div id="monitorHint" class="monitor-hint">信号以收盘确认为准，盘中提醒为预判。</div>
+            </div>
+          </div>
+
+          <div class="notify-banner card" id="notifyBanner">
+            <div class="notify-icon"><svg><use href="#i-bell"/></svg></div>
+            <div class="notify-text">
+              <strong>开启桌面通知</strong>
+              <p>开启后即使切到其他窗口也能收到买卖点提醒；声音提醒可在设置中控制。</p>
+            </div>
+            <button type="button" id="enableNotifyBtn" class="secondary-btn">开启通知</button>
+          </div>
+
+          <div class="monitor-layout">
+            <div class="card monitor-symbols-card">
+              <div class="card-head">
+                <div>
+                  <h2>监控标的</h2>
+                  <p id="monitorSymbolsSubtitle">自选列表 · 等待启动</p>
+                </div>
+                <button type="button" id="monitorAddBtn" class="icon-btn small" title="添加标的" aria-label="添加监控标的">
+                  <svg><use href="#i-plus"/></svg>
+                </button>
+              </div>
+              <div id="monitorCards" class="monitor-cards"></div>
+            </div>
+
+            <div class="card events-card">
+              <div class="card-head">
+                <div>
+                  <h2>信号与事件</h2>
+                  <p>最近 80 条监控记录</p>
+                </div>
+                <select id="eventFilter" class="mini-select" aria-label="筛选预警事件类型">
+                  <option value="all">全部</option>
+                  <option value="buy">买入</option>
+                  <option value="sell">卖出</option>
+                  <option value="info">系统</option>
+                  <option value="error">异常</option>
+                </select>
+              </div>
+              <div id="eventList" class="event-list"></div>
+            </div>
+          </div>
+
+          <div class="card monitor-logic">
+            <div class="logic-icon"><svg><use href="#i-shield"/></svg></div>
+            <div>
+              <strong>监控只提示「策略状态切换」</strong>
+              <p>例如从空仓转为买入预警、从持仓转为卖出预警，避免同一信号重复轰炸。当前策略持仓由全历史逐笔模拟计算，并非您的真实持仓。</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="page-autopilot" class="page" hidden>
+          <div id="v1030OnboardStrip" class="card v1030-onboard-strip" role="region" aria-label="新手 3 步速通条">
+            <div class="v1030-onboard-main">
+              <span class="v1030-onboard-badge">新手 3 步速通</span>
+              <div class="v1030-onboard-steps">
+                <span><b>①</b> 看顶部市场状态</span>
+                <span class="v1030-onboard-arrow">→</span>
+                <span><b>②</b> 看下方今日买卖建议</span>
+                <span class="v1030-onboard-arrow">→</span>
+                <span><b>③</b> 去「持仓」开提醒</span>
+              </div>
+            </div>
+            <div class="v1030-onboard-actions">
+              <button type="button" id="v1030OnboardGuideBtn" class="ghost-btn">查看策略说明</button>
+              <button type="button" id="v1030OnboardCloseBtn" class="icon-btn small" title="不再显示新手速通条" aria-label="关闭新手速通条"><svg><use href="#i-x"/></svg></button>
+            </div>
+          </div>
+          <div class="v74-decision-hub-bar v90-seg2" role="tablist" aria-label="今日">
+            <button type="button" class="v74-hub-tab active" data-hub-page="autopilot" role="tab" aria-selected="true">今日建议</button>
+            <button type="button" class="v74-hub-tab" data-hub-page="pool" role="tab" aria-selected="false">选股漏斗</button>
+            <button type="button" class="v74-hub-tab" data-hub-page="aisim" role="tab" aria-selected="false">模拟演练</button>
+          </div>
+          <div id="v15TodayRoot" class="v15-shell" aria-label="今日建议"></div>
+          <div id="autopilotView" class="ap-v70-view"></div>
+        </section>
+
+        <!-- [v27.0] legacy #page-radar removed; merged into #page-pool -->
+
+
+        <section id="page-guide" class="page" hidden>
+          <div class="guide-hero">
+            <div>
+              <span class="eyebrow">策略说明</span>
+              <h2>3 分钟看懂怎么用<br><em>三套核心策略与风控纪律</em></h2>
+              <p>先看市场状态，再选顺势候选股，最后设好止损线自动盯盘。每张卡片先讲清晰结论，专业公式收在折叠区里按需查看。</p>
+            </div>
+            <div class="guide-hero-mark">
+              <svg><use href="#i-pulse"/></svg>
+            </div>
+          </div>
+
+          <div class="guide-steps">
+            <div class="card guide-step">
+              <span class="step-no">01</span>
+              <h3>看市场状态与今日决策</h3>
+              <p>打开首页先看顶部市场状态和「今日」。晴天适合顺势操作，阴雨天主动控仓观望。</p>
+            </div>
+            <div class="card guide-step">
+              <span class="step-no">02</span>
+              <h3>行情搜股看买卖点</h3>
+              <p>去「行情」搜任意 A 股、ETF 或港美股，一眼看清历史买卖点、当前止损价和双核策略收益对比。</p>
+            </div>
+            <div class="card guide-step">
+              <span class="step-no">03</span>
+              <h3>持仓开启提醒</h3>
+              <p>去「持仓」打开盘中风控监控或绑定微信推送，出现买卖点变化自动提醒，不用整天盯屏。</p>
+            </div>
+          </div>
+
+          <div class="guide-grid">
+            <div class="card guide-card guide-wide">
+              <div class="guide-icon amber"><svg><use href="#i-activity"/></svg></div>
+              <h3>① 双核驭波（默认主力 · 建议仓位 40%）</h3>
+              <p>一策略统一进攻与控仓（v27.0 精校）：个股站上 50 日均线（MA50 均线）且对应板块大盘多头时入场，仅在下跌日测算 20 日下行波动率动态调节仓位（45%~100%），上涨保留仓位、下跌主动控仓；大盘转弱或连破 MA50×0.98 防守带两日触发离场。</p>
+              <ul>
+                <li><b>适合谁：</b>绝大多数想兼顾进攻弹性与波动控制的默认首选策略。</li>
+                <li><b>核心保护：</b>严格分板大盘环境过滤（10cm 主板看沪深300 / 20cm 双创看创业板指）+ 20 日下行半方差自适应控仓 + 18% 调仓带宽防碎步磨损。</li>
+              </ul>
+              <details class="pro-details"><summary>查看专业公式与参数（进阶参考）</summary><code>入场：C &gt; MA50 且严格分板大盘多头（沪深300/创业板指 &gt; MA60）；控仓：downVol20 &gt; 50% 时 target = clamp(0.50 / downVol20, 0.45, 1.00)，|Δw| ≥ 18% 调仓；离场：!MKT 或连续 2 日 C &lt; MA50×0.98</code></details>
+            </div>
+
+            <div class="card guide-card guide-wide">
+              <div class="guide-icon gold"><svg><use href="#i-zap"/></svg></div>
+              <h3>② 磐石稳趋（防守核心 · 建议仓位 40%）</h3>
+              <p>只挑走得稳、沿着 20 日上升通道推进的强势股，严控追高乖离。买进去后自带 -7% 硬底止损；涨多分批落袋（主板 +12% 落半仓、双创 +25% 落 1/3）；升级大盘走弱保护，大盘连弱 3 天且浮盈不足 15% 时提前防守离场，高浮盈强势股（浮盈 ≥ 15%）自动豁免。</p>
+              <ul>
+                <li><b>适合谁：</b>重视回撤控制、希望在震荡市和弱市守住利润的稳健投资者。</li>
+                <li><b>核心保护：</b>-7% 硬底止损 + 分批锁利 + 大盘 3 日走弱保护（浮盈 ≥ 15% 豁免）。</li>
+              </ul>
+              <details class="pro-details"><summary>查看专业公式与参数（进阶参考）</summary><code>收盘站稳 MA20 + 20日动量&gt;0 + ER20≥0.15 + 防追高乖离限制 + 严格分板大盘环境过滤 + 主板+12%落半仓/双创+25%落1/3 + 2.4→4.0/4.2×ATR 追踪止损 + -7%硬底 + 大盘走弱保护(连弱3日且浮盈&lt;15%)</code></details>
+            </div>
+
+            <div class="card guide-card guide-wide">
+              <div class="guide-icon blue"><svg><use href="#i-trend"/></svg></div>
+              <h3>③ 长风捕龙（单股参考 · 其余 20% 为机动/避险仓位）</h3>
+              <p>以半年线（MA120）为中长期趋势基准，搭配双指数大盘环境过滤（创业板指或沪深300 任一走强即允许开仓），跟踪风格切换期与中长期趋势行情；v27.0 内置「100%/30% 翻倍利润锁」——最高浮盈 ≥100% 后若较峰值回撤 ≥30% 自动止盈，防止趋势末期利润大幅回撤。</p>
+              <ul>
+                <li><b>适合谁：</b>希望把握中长期趋势行情、减少频繁换手的投资者。</li>
+                <li><b>核心保护：</b>双指数确认 + 按 14 日波动自动调仓（60%~100%）+ 100%/30% 翻倍利润锁 + 15 日止损冷静期；次新股不足 120 日自动切换「磐石稳趋」。</li>
+              </ul>
+              <details class="pro-details"><summary>查看专业公式与参数（进阶参考）</summary><code>入场：C &gt; MA120×1.01 且双指或门(创业板指&gt;MA60 或 沪深300&gt;MA60) + 5日平滑逆波动仓位 clip(0.038/ATR14%, 0.60, 1.00)；离场：连续 5 日 C &lt; MA120×0.94 或触发 100%/30% 翻倍利润锁（动态止损抬升至 max(MA120×0.94, 峰值×0.70)）+ 15 日冷静期</code></details>
+            </div>
+
+            <div class="card guide-card guide-wide">
+              <div class="guide-icon purple"><svg><use href="#i-sparkles"/></svg></div>
+              <h3>④ 智选推荐 + A股/ETF 科学选股</h3>
+              <p>个股诊股默认开启「智选推荐」，在三套核心策略（双核驭波 / 磐石稳趋 / 长风捕龙）中按历史样本自动匹配较契合方案；今日「U1 双核精选」整合全市场活跃 A 股（最多 4 只），支持方案 1（进取国债泊车）与方案 2（75/25 稳健杠铃）一键切换。</p>
+              <ul>
+                <li><b>适合谁：</b>不想手动猜策略的新手与追求低回撤复利的组合投资者。</li>
+                <li><b>核心保护：</b>弱市自动切换「磐石稳趋」，历史数据不足时默认使用「双核驭波」，严格避免未来函数。</li>
+              </ul>
+              <details class="pro-details"><summary>查看专业公式与参数（进阶参考）</summary><code>个股与 CN ETF 在 {双核驭波, 磐石稳趋, 长风捕龙} 中执行样本外 Walk-Forward 择优 + 新鲜/临近买点时效门槛</code></details>
+            </div>
+          </div>
+
+          <div class="card guide-rules">
+            <div class="card-head"><div><h2>回测假设与指标口径</h2><p>所有结果均按以下规则计算，避免未来函数</p></div></div>
+            <div class="rules-grid">
+              <div><span>成交时点</span><strong>T 日收盘出信号，T+1 开盘成交</strong></div>
+              <div><span>价格口径</span><strong>前复权日线，保持连续可比</strong></div>
+              <div><span>手续费与印花税</span><strong>支持自定义单边费率（默认佣金+滑点），卖出自动按市场计收印花税（A股0.05%/港股0.10%，ETF/可转债/美股免征）</strong></div>
+              <div><span>区间收益</span><strong>逐日盯市，期末持仓按收盘估值平仓</strong></div>
+              <div><span>胜率</span><strong>净收益 &gt; 0 的交易占比</strong></div>
+              <div><span>最大回撤</span><strong>净值从历史高点的最大跌幅</strong></div>
+              <div><span>盈亏比</span><strong>平均盈利 / 平均亏损（按净收益）</strong></div>
+              <div><span>赚钱性价比（夏普）</span><strong>每承受 1 份上下波动换回多少收益，&gt;1 合格，&gt;2 优秀</strong></div>
+            </div>
+          </div>
+
+          <div class="card risk-card">
+            <div class="risk-title"><svg><use href="#i-alert"/></svg>风险提示</div>
+            <p>本工具仅用于策略研究与行情辅助，不构成任何投资建议。公开行情数据可能存在延迟、缺失或调整；历史回测不代表未来收益。指数与板块点位不可直接交易，展示结果为策略模拟。请独立判断并自行承担交易风险。</p>
+            <div class="risk-foot"><span>浩子搞钱助手 <b id="guideVersion">v31.0</b></span><span>行情源：腾讯行情 → 新浪财经 → 东方财富</span></div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+  <div id="loadingBar" class="loading-bar"></div>
+
+  <div id="drawerBackdrop" class="drawer-backdrop" hidden></div>
+  <aside id="settingsDrawer" class="drawer" role="dialog" aria-modal="true" aria-hidden="true" inert aria-label="设置">
+    <div class="drawer-head">
+      <div>
+        <span class="eyebrow">偏好与系统设置</span>
+        <h2>策略与系统设置</h2>
+      </div>
+      <button type="button" id="drawerClose" class="icon-btn" aria-label="关闭设置"><svg><use href="#i-x"/></svg></button>
+    </div>
+    <form id="settingsForm" class="drawer-body">
+      <section class="form-section">
+        <details id="wechatSettingsDetails" class="pro-params-details"><summary class="pro-params-summary"><span>01</span>微信消息推送（可选 · 展开配置）</summary>
+        <div class="wechat-guide-box">新手 3 步配置：① 微信搜索「Server酱」或「PushPlus」获取推送密钥（或使用企业微信群机器人地址）；② 粘贴到下方输入框并勾选开启；③ 点击「发送微信测试消息」确认收到即可。免打扰留空表示全天接收。</div>
+        <div class="form-grid">
+          <label class="wide" style="display:flex;align-items:center;gap:8px;flex-direction:row;">
+            <input id="pWechatEnabled" type="checkbox" style="width:16px;height:16px;">
+            <span>开启微信推送提醒（实时监控买卖点 / 虚拟模拟盘成交自动发微信）</span>
+          </label>
+          <label class="wide">微信推送地址 / SendKey / Token
+            <input id="pWechatUrl" type="password" autocomplete="off" spellcheck="false" placeholder="粘贴企业微信机器人地址、Server酱 SCT 密钥或 PushPlus 密钥" aria-label="微信推送地址或密钥">
+            <small>支持 3 种方式：① 企业微信群机器人地址；② Server酱密钥（SCT开头，直推个人微信）；③ PushPlus 密钥（直推个人微信）</small>
+          </label>
+          <label>免打扰开始<input id="pWechatQuietStart" type="text" maxlength="5" placeholder="23:30"><small>例如 23:30（留空关闭）</small></label>
+          <label>免打扰结束<input id="pWechatQuietEnd" type="text" maxlength="5" placeholder="08:30"><small>例如 08:30（留空关闭）</small></label>
+          <label style="display:flex;align-items:center;gap:6px;flex-direction:row;"><input id="pWechatMonitor" type="checkbox" style="width:15px;height:15px;"><span>推送实时监控信号</span></label>
+          <label style="display:flex;align-items:center;gap:6px;flex-direction:row;"><input id="pWechatSim" type="checkbox" style="width:15px;height:15px;"><span>推送虚拟模拟盘成交</span></label>
+        </div>
+        <div style="margin-top:10px;display:flex;align-items:center;gap:10px;">
+          <button type="button" id="testWechatBtn" class="secondary-btn">发送微信测试消息</button>
+          <span id="wechatTestStatus" style="font-size:12px;color:var(--muted);"></span>
+        </div>
+        </details>
+      </section>
+
+      <section class="form-section">
+        <h3><span>02</span>提醒与刷新</h3>
+        <div class="form-grid">
+          <label>监控刷新间隔（秒）<input id="sInterval" type="number" min="15" max="600" step="1"><small>范围 15–600 秒</small></label>
+          <label>分析自动刷新（秒）<input id="sRefresh" type="number" min="15" max="600" step="1"><small>仅页面可见时</small></label>
+        </div>
+        <div class="switch-list">
+          <label class="switch-row"><span><b>盘中自动刷新</b><small>交易时段自动更新当前分析</small></span><input id="sAutoRefresh" type="checkbox"><i class="switch"></i></label>
+          <label class="switch-row"><span><b>声音提醒</b><small>买卖信号切换时播放提示音</small></span><input id="sSound" type="checkbox"><i class="switch"></i></label>
+        </div>
+      </section>
+
+      <section class="form-section">
+        <h3><span>03</span>行情源与网络</h3>
+        <div class="form-grid">
+          <label>行情源<select id="sDataSource">
+            <option value="auto">自动优选（多源自动切换 · 推荐）</option>
+            <option value="tencent">腾讯行情（A股/港美）</option>
+            <option value="sina">新浪财经（A股/美股实时）</option>
+            <option value="eastmoney">东方财富（全市场批量）</option>
+            <option value="yahoo">Yahoo Finance（美股主力/全球）</option>
+            <option value="stooq">Stooq 全球日线（美/港股备用）</option>
+          </select><small>自动模式会在行情源异常时自动切换至可用源</small></label>
+        </div>
+        <div class="source-status-list" id="sourceStatusList"></div>
+        <div class="form-grid" style="margin-top:10px">
+          <div class="form-field wide" id="winLanTopSyncBar" style="margin-bottom:4px;"><div class="lan-url-row" style="gap:10px;align-items:center;flex-wrap:wrap;"><button type="button" class="primary-btn" id="btnWinOneClickSync" style="flex:1;min-height:38px;font-weight:700;"><svg class="hz-ico" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.2 1.8L3.8 8.8h4L6.8 14.2l5.4-7h-4l1-5.4Z"/></svg> 一键同步（推送最新数据 · 检查手机变更）</button><span id="winLanSyncStatusText" style="font-size:12px;color:var(--text-secondary,#9ba4b5);white-space:nowrap;">局域网自动同步待命中</span></div></div>
+          <div class="form-field wide"><label for="sLanSyncUrl">手机局域网同步地址（同 Wi-Fi 下供 iPhone 扫码/填写）</label><div class="lan-url-row"><input id="sLanSyncUrl" type="text" readonly placeholder="启动后自动检测本机局域网 IP:端口"><button type="button" class="secondary-btn" id="copyLanSyncUrlBtn">复制地址</button></div><small>请在 iPhone 端「设置 → 局域网电脑端地址」点击扫描或填入此地址（若连不上请放行 Windows 防火墙专用网络）</small></div>
+          <label class="checkbox-field wide" style="margin-top:4px;"><input id="sLanAutoSync" type="checkbox" checked><span>开启局域网后台自动同步（手机连接同一 Wi-Fi 后自动配对：自选、排序、皮肤、字典与选股池自动同步）</span></label>
+          <div class="form-field wide" style="margin-top:6px;"><label>本地股票与场外基金字典（支持手动刷新，更新后自动同步手机端）</label><div class="lan-url-row"><input id="dictStatusText" type="text" readonly placeholder="正在读取本地股票与基金列表…"><button type="button" class="secondary-btn" id="btnRefreshDict">手动更新字典</button></div><small>点击「手动更新字典」将拉取全市场最新 A股/ETF/港美股 与 2 万+ 公募基金名称拼音库</small></div>
+        </div>
+      </section>
+
+      <section class="form-section">
+        <details class="pro-params-details">
+          <summary class="pro-params-summary"><span>04</span>进阶策略参数（三套核心策略 · 普通用户保持默认即可）</summary>
+
+        <div class="form-subhead">通用风控与撮合参数</div>
+        <div class="form-grid">
+          <label>买盘力度观察天数（RSRS）<input id="pReg" type="number" min="8" max="60" step="any"><small>默认 18 日</small></label>
+          <label>标准化窗口<input id="pZ" type="number" min="60" max="1200" step="any"><small>默认 250 日</small></label>
+          <label>卖出阈值（RSRS）<input id="pSell" type="number" min="-3" max="-0.05" step="any"><small>默认 -0.55</small></label>
+          <label>通用止损倍数（ATR）<input id="pAtr" type="number" min="1" max="6" step="any"><small>默认 2.2</small></label>
+          <label>次日追高过滤（%）<input id="pGap" type="number" min="0.5" max="30" step="any"><small>默认 5%，与涨停板取交集</small></label>
+          <label>单边交易成本（万分之）<input id="pCost" type="number" min="0" max="200" step="any"><small>默认 15bp（万15）</small></label>
+          <label>初始资金（元）<input id="pCapital" type="number" min="10000" max="1000000000" step="any"><small>用于盈亏金额展示</small></label>
+          <label>单次仓位（%）<input id="pPosition" type="number" value="100" readonly><small>单标默认测算仓位 100%</small></label>
+        </div>
+        <div class="form-subhead">双核驭波（波动控仓）参数</div>
+        <div class="form-grid">
+          <label>波段止损参考天数<input id="pDkAtrLen" type="number" min="5" max="60" step="any"><small>默认 14（历史样本参考值）</small></label>
+          <label>波段止损宽度倍数<input id="pDkAtrMult" type="number" min="1" max="6" step="any"><small>默认 2.4</small></label>
+          <label>偏离 60 日均线上限<input id="pDkMaxBias60" type="number" min="0.05" max="2" step="any"><small>默认 0.22（22%）</small></label>
+          <label>20 日资金流门槛<input id="pDkCmfThresh" type="number" min="-0.5" max="0.5" step="any"><small>默认 -0.02</small></label>
+        </div>
+        <div class="form-subhead">长风捕龙（半年线趋势）参数</div>
+        <div class="form-grid">
+          <label>趋势止损参考天数<input id="pV7AtrLen" type="number" min="5" max="60" step="any"><small>默认 12</small></label>
+          <label>初始止损倍数<input id="pV7BaseMult" type="number" min="1" max="6" step="any"><small>默认 2.2</small></label>
+          <label>中档浮盈阈值<input id="pV7MidProfit" type="number" min="0.03" max="1" step="any"><small>默认 0.12（12%）</small></label>
+          <label>中档收紧倍数<input id="pV7MidMult" type="number" min="0.8" max="6" step="any"><small>默认 1.8</small></label>
+          <label>高档浮盈阈值<input id="pV7HighProfit" type="number" min="0.05" max="2" step="any"><small>默认 0.25（25%）</small></label>
+          <label>高档收紧倍数<input id="pV7HighMult" type="number" min="0.6" max="6" step="any"><small>默认 1.4</small></label>
+          <label>放量收阴紧锁倍数<input id="pV7ClimaxMult" type="number" min="0.5" max="6" step="any"><small>默认 1.1</small></label>
+          <label>放量量比门槛<input id="pV7ClimaxVr" type="number" min="1" max="5" step="any"><small>默认 1.8</small></label>
+          <label>上影线阻尼系数<input id="pV7ShadowDamp" type="number" min="0" max="1" step="any"><small>默认 0.25</small></label>
+        </div>
+        <div class="form-subhead">磐石稳趋（防守风控 · d14a）参数</div>
+        <div class="form-grid">
+          <label>磐石止损倍数（d14a_atr_mult）<input id="pD14aAtrMult" type="number" min="1.2" max="4.0" step="0.1"><small>默认 2.4（范围 1.2–4.0）</small></label>
+          <label>磐石效率比门槛（d14a_er_min）<input id="pD14aErMin" type="number" min="0.05" max="0.50" step="0.01"><small>默认 0.15（范围 0.05–0.50）</small></label>
+          <label class="checkbox-field"><input id="pD14aPartialTp" type="checkbox" checked><span>启用分批止盈锁利（d14a_partial_tp_enabled）</span></label>
+          <label>趋势平滑度门槛<input id="pErTrend" type="number" min="0.05" max="0.9" step="any"><small>默认 0.25</small></label>
+          <label>低延迟均线周期<input id="pV5LltPeriod" type="number" min="4" max="120" step="any"><small>默认 20</small></label>
+          <label>60 日均线弱势门槛<input id="pV5Ma60Flat" type="number" min="-0.1" max="0.2" step="any"><small>默认 0.015</small></label>
+          <label>洗盘包络分位数<input id="pV5PullbackQ" type="number" min="0.1" max="0.99" step="any"><small>默认 0.82</small></label>
+          <label>止损包络下限<input id="pV5KAtrFloor" type="number" min="0.5" max="4" step="any"><small>默认 2.05</small></label>
+          <label>止损包络上限<input id="pV5KAtrCap" type="number" min="1" max="6" step="any"><small>默认 2.65</small></label>
+          <label>内生买阈分位数<input id="pV5RsrsQ" type="number" min="0.1" max="0.99" step="any"><small>默认 0.72</small></label>
+          <label>内生买阈下限<input id="pV5RsrsFloor" type="number" min="0.1" max="1.5" step="any"><small>默认 0.45</small></label>
+          <label>内生买阈上限<input id="pV5RsrsCap" type="number" min="0.1" max="2" step="any"><small>默认 1.15</small></label>
+          <label>历史走势观察期<input id="pV5DnaWindow" type="number" min="30" max="360" step="any"><small>默认 120 日</small></label>
+          <label>双顶冷却窗口（日）<input id="pV6Cooldown" type="number" min="0" max="120" step="any"><small>默认 22 日</small></label>
+          <label>强买盘力度门槛<input id="pV6RsrsStrong" type="number" min="0.1" max="2.5" step="any"><small>默认 0.75</small></label>
+        </div>
+        </details>
+      </section>
+
+      <section class="form-section" id="v25PoolCacheSection">
+        <h3><span>05</span>数据缓存与双端同步</h3>
+        <div class="about-box" id="v25PoolCacheMeta" style="margin-bottom:10px;line-height:1.6">
+          <div><span>全市场基础池（7天更新）</span><b id="v25PcL1Cnt">读取中…</b></div>
+          <p id="v25PcDetail" style="margin-top:4px;font-size:12px;opacity:.85">正在读取主板 / 创业板 / 科创板覆盖与增量 K 线缓存状态…</p>
+          <div class="v25-pc-progress-wrap" id="v25PcProgressWrap" hidden aria-live="polite">
+            <div class="v25-pc-progress-head">
+              <span class="v25-pool-pulse-dot" aria-hidden="true"></span>
+              <span id="v25PcProgressText">准备下载全市场基础包…</span>
+            </div>
+            <div class="v25-pc-progress-track">
+              <div class="v25-pc-progress-bar" id="v25PcProgressBar" style="width:0%"></div>
+            </div>
+          </div>
+        </div>
+        <div class="v25-pc-actions">
+          <button type="button" id="v315ResetKeepWatchlistBtn" class="danger-btn" style="grid-column:1/-1">一键清空缓存与历史（仅保留自选股）并后台重建</button>
+          <button type="button" id="v315PredownloadBtn" class="primary-btn">后台自动补齐基准与自选最新数据</button>
+          <button type="button" id="v25RescanPoolCacheBtn" class="secondary-btn v25-pc-rescan-btn">重建全市场基础包</button>
+          <button type="button" id="v25DeltaPoolCacheBtn" class="secondary-btn">增量更新K线 / 查新股</button>
+          <button type="button" id="v25ExportPoolCacheBtn" class="ghost-btn">导出离线数据包</button>
+          <button type="button" id="v25ImportPoolCacheBtn" class="ghost-btn">导入离线数据包</button>
+          <button type="button" id="v25ClearPoolCacheBtn" class="ghost-btn v25-pc-clear-btn">仅清空缓存</button>
+          <input type="file" id="v25ImportPoolCacheFile" accept="application/json,.json" style="display:none">
+        </div>
+      </section>
+
+      <section class="form-section">
+        <h3><span>06</span>关于与退出</h3>
+        <div class="about-box">
+          <div><span>浩子搞钱助手</span><b id="drawerVersion">v31.8</b></div>
+          <p>本地运行，行情来自腾讯行情 → 新浪财经 → 东方财富公开行情源。数据仅保存在本机。</p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
+            <button type="button" id="v253ExportDiagLogBtn" class="secondary-btn">导出问题日志</button>
+            <button type="button" id="v253CopyDiagLogBtn" class="ghost-btn">复制问题摘要</button>
+            <button type="button" id="v253ClearDiagLogBtn" class="ghost-btn">清空日志</button>
+          </div>
+          <p id="v253DiagLogMeta" style="margin-top:6px;font-size:12px;opacity:.75;">已自动隐藏金额、密码与推送密钥，可放心发送排查。</p>
+        </div>
+        <button type="button" id="quitBtn" class="danger-btn"><svg><use href="#i-x"/></svg>退出浩子搞钱助手</button>
+      </section>
+    </form>
+    <div class="drawer-foot">
+      <button type="button" id="resetSettingsBtn" class="ghost-btn">恢复默认</button>
+      <div>
+        <button type="button" id="drawerCancel" class="secondary-btn">取消</button>
+        <button id="saveSettingsBtn" type="button" form="settingsForm" class="primary-btn">保存并重算</button>
+      </div>
+    </div>
+  </aside>
+
+  <div id="modalRoot" class="modal-root" hidden></div>
+  <footer class="desktop-status-bar" id="desktopStatusBar" role="status">
+    <span id="sbUpdateTime">数据更新于 --:--</span>
+    <span class="sb-sep">|</span>
+    <span id="sbNetStatus" class="sb-online">在线</span>
+    <span class="sb-sep">|</span>
+    <span id="sbStratStatus">策略空闲</span>
+    <span class="sb-sep">|</span>
+    <span id="sbMonStatus">监控就绪</span>
+    <span class="sb-right" id="sbThemeHint">主题：跟随系统</span>
+  </footer>
+  <div id="appExitedOverlay" class="app-exited-overlay" hidden>
+    <div class="app-exited-card">
+      <img src="/logo.png?v=31.3.0" alt="浩子搞钱助手" class="boot-logo" style="width:64px;height:64px;">
+      <h2 id="exitedTitle">正在彻底关闭后台进程…</h2>
+      <p id="exitedDesc">正在停止行情监控与本地服务，请稍候 1 秒。</p>
+      <button type="button" id="exitedCloseNowBtn" class="primary-btn" hidden style="margin-top:14px;">立即关闭此页</button>
+    </div>
+  </div>
+  <script src="/vendor/echarts.min.js?v=5.6.0"></script>
+  <script src="/chroma.min.js?v=3.1.2"></script>
+  <script src="/icons_v29.js?v=31.3.0"></script>
+  <script src="/theme_chroma_v28.js?v=31.3.0"></script>
+  <script src="/cmdk_v28.js?v=31.3.0"></script>
+  <script src="/haozi_purify_enhance.js?v=31.3.0"></script>
+  <script src="/ios_v26_decision.js?v=31.3.0"></script>
+  <script src="/ios_alphapurify.js?v=31.3.0"></script>
+  <script src="/ios_astock_intel.js?v=31.3.0"></script>
+  <script src="/haozi_v26_ui.js?v=31.3.0"></script>
+  <script src="/app.js?v=31.3.0"></script>
+  <script src="/app_modules.js?v=31.3.0"></script>
+  <div id="v1300RotationCard" hidden aria-hidden="true"></div>
+  <button type="button" id="v1310ProfileBtn" hidden aria-hidden="true"></button>
+</body>
+</html>

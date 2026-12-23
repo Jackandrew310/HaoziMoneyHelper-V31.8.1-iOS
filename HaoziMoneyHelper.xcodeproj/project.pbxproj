@@ -1,0 +1,436 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		A10000010000000000000001 /* HaoziMoneyHelperApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000010000000000000001 /* HaoziMoneyHelperApp.swift */; };
+		A10000020000000000000002 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000020000000000000002 /* ContentView.swift */; };
+		A10000030000000000000003 /* HaoziWebView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000030000000000000003 /* HaoziWebView.swift */; };
+		A10000040000000000000004 /* HaoziNativeBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000040000000000000004 /* HaoziNativeBridge.swift */; };
+		A10000100000000000000010 /* HaoziBridgeNetworking.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000100000000000000010 /* HaoziBridgeNetworking.swift */; };
+		A10000110000000000000011 /* HaoziBridgeStorage.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000110000000000000011 /* HaoziBridgeStorage.swift */; };
+		A10000090000000000000009 /* HaoziEcosystemExtensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000090000000000000009 /* HaoziEcosystemExtensions.swift */; };
+		A100000A000000000000000A /* HaoziActivityAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100000B000000000000000B /* HaoziActivityAttributes.swift */; };
+		A10000050000000000000005 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = B10000050000000000000005 /* Assets.xcassets */; };
+		A10000060000000000000006 /* WebAssets in Resources */ = {isa = PBXBuildFile; fileRef = B10000060000000000000006 /* WebAssets */; };
+		A10000070000000000000007 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = B10000080000000000000008 /* PrivacyInfo.xcprivacy */; };
+		A100000B000000000000000B /* HaoziWidgets.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100000D000000000000000D /* HaoziWidgets.swift */; };
+		A100000C000000000000000C /* HaoziActivityAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100000B000000000000000B /* HaoziActivityAttributes.swift */; };
+		A100000D000000000000000D /* HaoziWidgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = B100000C000000000000000C /* HaoziWidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		A100000E000000000000000E /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = B10000080000000000000008 /* PrivacyInfo.xcprivacy */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		E50000010000000000000001 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = E00000010000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = E10000020000000000000002;
+			remoteInfo = HaoziWidgetExtension;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		E40000010000000000000001 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				A100000D000000000000000D /* HaoziWidgetExtension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		B10000000000000000000000 /* HaoziMoneyHelper.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = HaoziMoneyHelper.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		B10000010000000000000001 /* HaoziMoneyHelperApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HaoziMoneyHelperApp.swift; sourceTree = "<group>"; };
+		B10000020000000000000002 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		B10000030000000000000003 /* HaoziWebView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HaoziWebView.swift; sourceTree = "<group>"; };
+		B10000040000000000000004 /* HaoziNativeBridge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HaoziNativeBridge.swift; sourceTree = "<group>"; };
+		B10000100000000000000010 /* HaoziBridgeNetworking.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HaoziBridgeNetworking.swift; sourceTree = "<group>"; };
+		B10000110000000000000011 /* HaoziBridgeStorage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HaoziBridgeStorage.swift; sourceTree = "<group>"; };
+		B10000090000000000000009 /* HaoziEcosystemExtensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HaoziEcosystemExtensions.swift; sourceTree = "<group>"; };
+		B100000B000000000000000B /* HaoziActivityAttributes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HaoziActivityAttributes.swift; sourceTree = "<group>"; };
+		B10000050000000000000005 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		B10000060000000000000006 /* WebAssets */ = {isa = PBXFileReference; lastKnownFileType = folder; path = WebAssets; sourceTree = "<group>"; };
+		B10000070000000000000007 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		B10000080000000000000008 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		B100000A000000000000000A /* HaoziMoneyHelper.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = HaoziMoneyHelper.entitlements; sourceTree = "<group>"; };
+		B100000C000000000000000C /* HaoziWidgetExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = HaoziWidgetExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		B100000D000000000000000D /* HaoziWidgets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HaoziWidgets.swift; sourceTree = "<group>"; };
+		B100000E000000000000000E /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		B100000F000000000000000F /* HaoziWidgetExtension.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = HaoziWidgetExtension.entitlements; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		C10000010000000000000001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C10000020000000000000002 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		D10000000000000000000000 = {
+			isa = PBXGroup;
+			children = (
+				D10000010000000000000001 /* HaoziMoneyHelper */,
+				D10000040000000000000004 /* HaoziWidgetExtension */,
+				D10000030000000000000003 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		D10000010000000000000001 /* HaoziMoneyHelper */ = {
+			isa = PBXGroup;
+			children = (
+				D10000020000000000000002 /* Sources */,
+				B10000050000000000000005 /* Assets.xcassets */,
+				B10000060000000000000006 /* WebAssets */,
+				B10000070000000000000007 /* Info.plist */,
+				B10000080000000000000008 /* PrivacyInfo.xcprivacy */,
+				B100000A000000000000000A /* HaoziMoneyHelper.entitlements */,
+			);
+			path = HaoziMoneyHelper;
+			sourceTree = "<group>";
+		};
+		D10000020000000000000002 /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				B10000010000000000000001 /* HaoziMoneyHelperApp.swift */,
+				B10000020000000000000002 /* ContentView.swift */,
+				B10000030000000000000003 /* HaoziWebView.swift */,
+				B10000040000000000000004 /* HaoziNativeBridge.swift */,
+				B10000100000000000000010 /* HaoziBridgeNetworking.swift */,
+				B10000110000000000000011 /* HaoziBridgeStorage.swift */,
+				B10000090000000000000009 /* HaoziEcosystemExtensions.swift */,
+				B100000B000000000000000B /* HaoziActivityAttributes.swift */,
+			);
+			path = Sources;
+			sourceTree = "<group>";
+		};
+		D10000030000000000000003 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				B10000000000000000000000 /* HaoziMoneyHelper.app */,
+				B100000C000000000000000C /* HaoziWidgetExtension.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		D10000040000000000000004 /* HaoziWidgetExtension */ = {
+			isa = PBXGroup;
+			children = (
+				B100000D000000000000000D /* HaoziWidgets.swift */,
+				B100000E000000000000000E /* Info.plist */,
+				B100000F000000000000000F /* HaoziWidgetExtension.entitlements */,
+			);
+			path = HaoziWidgetExtension;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		E10000010000000000000001 /* HaoziMoneyHelper */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = F10000020000000000000002 /* Build configuration list for PBXNativeTarget "HaoziMoneyHelper" */;
+			buildPhases = (
+				E20000010000000000000001 /* Sources */,
+				C10000010000000000000001 /* Frameworks */,
+				E30000010000000000000001 /* Resources */,
+				E40000010000000000000001 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				E60000010000000000000001 /* PBXTargetDependency */,
+			);
+			name = HaoziMoneyHelper;
+			productName = HaoziMoneyHelper;
+			productReference = B10000000000000000000000 /* HaoziMoneyHelper.app */;
+			productType = "com.apple.product-type.application";
+		};
+		E10000020000000000000002 /* HaoziWidgetExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = F10000030000000000000003 /* Build configuration list for PBXNativeTarget "HaoziWidgetExtension" */;
+			buildPhases = (
+				E20000020000000000000002 /* Sources */,
+				C10000020000000000000002 /* Frameworks */,
+				E30000020000000000000002 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = HaoziWidgetExtension;
+			productName = HaoziWidgetExtension;
+			productReference = B100000C000000000000000C /* HaoziWidgetExtension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		E00000010000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+			};
+			buildConfigurationList = F10000010000000000000001 /* Build configuration list for PBXProject "HaoziMoneyHelper" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = zh_CN;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				zh_CN,
+				Base,
+			);
+			mainGroup = D10000000000000000000000;
+			productRefGroup = D10000030000000000000003 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				E10000010000000000000001 /* HaoziMoneyHelper */,
+				E10000020000000000000002 /* HaoziWidgetExtension */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		E30000010000000000000001 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A10000050000000000000005 /* Assets.xcassets in Resources */,
+				A10000060000000000000006 /* WebAssets in Resources */,
+				A10000070000000000000007 /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E30000020000000000000002 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A100000E000000000000000E /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		E20000010000000000000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A10000010000000000000001 /* HaoziMoneyHelperApp.swift in Sources */,
+				A10000020000000000000002 /* ContentView.swift in Sources */,
+				A10000030000000000000003 /* HaoziWebView.swift in Sources */,
+				A10000040000000000000004 /* HaoziNativeBridge.swift in Sources */,
+				A10000100000000000000010 /* HaoziBridgeNetworking.swift in Sources */,
+				A10000110000000000000011 /* HaoziBridgeStorage.swift in Sources */,
+				A10000090000000000000009 /* HaoziEcosystemExtensions.swift in Sources */,
+				A100000A000000000000000A /* HaoziActivityAttributes.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E20000020000000000000002 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A100000B000000000000000B /* HaoziWidgets.swift in Sources */,
+				A100000C000000000000000C /* HaoziActivityAttributes.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		E60000010000000000000001 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = E10000020000000000000002 /* HaoziWidgetExtension */;
+			targetProxy = E50000010000000000000001 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		F20000010000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CODE_SIGN_STYLE = Automatic;
+				ENABLE_TESTABILITY = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.2;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		F20000020000000000000002 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CODE_SIGN_STYLE = Automatic;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.2;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		F20000030000000000000003 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
+				CODE_SIGN_ENTITLEMENTS = HaoziMoneyHelper/HaoziMoneyHelper.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 3181;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = HaoziMoneyHelper/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.2;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 31.8.1;
+				PRODUCT_BUNDLE_IDENTIFIER = com.haozi.moneyhelper.ios;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		F20000040000000000000004 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
+				CODE_SIGN_ENTITLEMENTS = HaoziMoneyHelper/HaoziMoneyHelper.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 3181;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = HaoziMoneyHelper/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.2;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 31.8.1;
+				PRODUCT_BUNDLE_IDENTIFIER = com.haozi.moneyhelper.ios;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		F20000050000000000000005 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = HaoziWidgetExtension/HaoziWidgetExtension.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 3181;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = HaoziWidgetExtension/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.2;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 31.8.1;
+				PRODUCT_BUNDLE_IDENTIFIER = com.haozi.moneyhelper.ios.widgets;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		F20000060000000000000006 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = HaoziWidgetExtension/HaoziWidgetExtension.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 3181;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = HaoziWidgetExtension/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.2;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 31.8.1;
+				PRODUCT_BUNDLE_IDENTIFIER = com.haozi.moneyhelper.ios.widgets;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		F10000010000000000000001 /* Build configuration list for PBXProject "HaoziMoneyHelper" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F20000010000000000000001 /* Debug */,
+				F20000020000000000000002 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		F10000020000000000000002 /* Build configuration list for PBXNativeTarget "HaoziMoneyHelper" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F20000030000000000000003 /* Debug */,
+				F20000040000000000000004 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		F10000030000000000000003 /* Build configuration list for PBXNativeTarget "HaoziWidgetExtension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F20000050000000000000005 /* Debug */,
+				F20000060000000000000006 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = E00000010000000000000001 /* Project object */;
+}

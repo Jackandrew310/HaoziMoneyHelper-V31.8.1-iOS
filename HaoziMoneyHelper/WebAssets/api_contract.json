@@ -1,0 +1,438 @@
+{
+  "schema_version": "1.0.0",
+  "app_version": "31.0.0",
+  "consolidation_phase": 4,
+  "strategies": [
+    {
+      "id": "s1_vol_tgt",
+      "name": "双核驭波",
+      "color": "#f59e0b",
+      "priority": 1,
+      "trials": 4,
+      "weight": "40%"
+    },
+    {
+      "id": "d14a",
+      "name": "磐石稳趋",
+      "color": "#ec4899",
+      "priority": 2,
+      "trials": 10,
+      "weight": "40%"
+    },
+    {
+      "id": "v3_b",
+      "name": "长风捕龙",
+      "color": "#3b82f6",
+      "priority": 3,
+      "trials": 8,
+      "weight": "20%"
+    }
+  ],
+  "valid_modes": [
+    "auto_best",
+    "s1_vol_tgt",
+    "d14a",
+    "v3_b"
+  ],
+  "legacy_mode_aliases": {
+    "v7_dk_pro": "v3_b",
+    "dk_short": "v3_b",
+    "v6_adaptive": "s1_vol_tgt",
+    "v6_master": "s1_vol_tgt",
+    "v5_adaptive": "s1_vol_tgt",
+    "v2_gated": "s1_vol_tgt",
+    "v3_a": "s1_vol_tgt",
+    "dk_swing": "s1_vol_tgt",
+    "combined": "s1_vol_tgt",
+    "rsrs_only": "s1_vol_tgt",
+    "ma_cross": "s1_vol_tgt",
+    "v1": "s1_vol_tgt",
+    "s1": "s1_vol_tgt"
+  },
+  "default_params_contract": {
+    "d14a_atr_mult": 2.4,
+    "d14a_er_min": 0.15,
+    "atr_mult": 2.2,
+    "dk_atr_mult": 2.4,
+    "position_pct": 100.0,
+    "d14a_partial_tp_enabled": true
+  },
+  "d14a_stop_parity_formula": "max(0.01, pk_px - mult * atr, ent_px * 0.93)",
+  "ui_themes": {
+    "obsidian_glass": {
+      "label": "曜石深蓝",
+      "dark": "#0C0E12",
+      "light": "#F0F2F5",
+      "dark_bg": "#0C0E12",
+      "light_bg": "#F0F2F5",
+      "dark_accent": "#4589F5",
+      "dark_accent_2": "#E09F3E",
+      "light_accent": "#0052D9",
+      "light_accent_2": "#A86910"
+    },
+    "aurora_neural": {
+      "label": "星曜紫金",
+      "dark": "#111018",
+      "light": "#F2F1F6",
+      "dark_bg": "#111018",
+      "light_bg": "#F2F1F6",
+      "dark_accent": "#B8C2D4",
+      "dark_accent_2": "#9D86F2",
+      "light_accent": "#2D3548",
+      "light_accent_2": "#6D4ED8"
+    },
+    "nothing_mono": {
+      "label": "徕卡墨黑",
+      "dark": "#0B0B0C",
+      "light": "#EFEFED",
+      "dark_bg": "#0B0B0C",
+      "light_bg": "#EFEFED",
+      "dark_accent": "#E4E4E7",
+      "dark_accent_2": "#EF4444",
+      "light_accent": "#18181B",
+      "light_accent_2": "#B91C1C"
+    },
+    "graphite_amber": {
+      "label": "黑金爵士",
+      "dark": "#110E0B",
+      "light": "#F4F0E9",
+      "dark_bg": "#110E0B",
+      "light_bg": "#F4F0E9",
+      "dark_accent": "#D69738",
+      "dark_accent_2": "#5BA3D0",
+      "light_accent": "#8C5408",
+      "light_accent_2": "#1D5A88"
+    }
+  },
+  "frontend_modules": {
+    "windows": [
+      "boot_theme.js",
+      "app.js",
+      "app_modules.js"
+    ],
+    "ios": [
+      "ios_bridge.js",
+      "ios_diag_ring.js",
+      "ios_quant.js",
+      "ios_quant_worker.js",
+      "ios_quote_hub.js",
+      "ios_portfolio_kit.js",
+      "ios_sync_kit.js",
+      "ios_lan_autosync.js",
+      "ios_engine.js",
+      "ios_v15_ui.js",
+      "ios_modules.js",
+      "ios_app.js"
+    ]
+  },
+  "backend_domains": [
+    "universe",
+    "replay_backtest",
+    "live_paper",
+    "superstock_radar",
+    "autopilot",
+    "smart_decision"
+  ],
+  "legacy_theme_migration": {
+    "swiss_bauhaus": "carbon_telemetry",
+    "champagne_horology": "titanium_synth",
+    "jade_porcelain": "neon_biosphere"
+  },
+  "endpoints": [
+    "/api/quotes/realtime",
+    "/api/quotes/sse_single",
+    "/api/quotes/health",
+    "/api/quotes/health/reset",
+    "/api/intraday",
+    "/api/overview",
+    "/api/search",
+    "/api/sources",
+    "/api/analyze",
+    "/api/range_stats",
+    "/api/fundamentals",
+    "/api/profile",
+    "/api/quant/sensitivity",
+    "/api/watchlist",
+    "/api/watchlist/reorder",
+    "/api/watchlist/sparks",
+    "/api/cockpit/today",
+    "/api/portfolio/unified",
+    "/api/portfolio/quick_trade",
+    "/api/v6/portfolio",
+    "/api/etf_rotation",
+    "/api/rotation_plan",
+    "/api/autopilot/plan",
+    "/api/autopilot/config",
+    "/api/v6/autopilot/settings",
+    "/api/radar/latest",
+    "/api/radar/refresh",
+    "/api/radar/config",
+    "/api/radar/sync_to_watchlist",
+    "/api/ledger/cashflow",
+    "/api/ledger/twrr",
+    "/api/ledger/attribution",
+    "/api/ledger/import_csv",
+    "/api/ledger/export_csv",
+    "/api/journal/list",
+    "/api/journal/save",
+    "/api/monitor/status",
+    "/api/monitor/events",
+    "/api/monitor/stop_alerts",
+    "/api/alerts/rules",
+    "/api/monitor/start",
+    "/api/monitor/stop",
+    "/api/monitor/check",
+    "/api/settings",
+    "/api/backup/export",
+    "/api/backup/restore",
+    "/api/lan/snapshot",
+    "/api/lan/discovery",
+    "/api/lan/watchlist_sync",
+    "/api/system/csrf",
+    "/api/csrf",
+    "/api/bootstrap",
+    "/api/health",
+    "/api/system/diagnostics",
+    "/api/system/integrity",
+    "/api/system/changelog",
+    "/api/system/keep_alive",
+    "/api/system/verify_patch",
+    "/api/client/ping",
+    "/api/client/leave",
+    "/api/shutdown",
+    "/api/quotes/hub_health",
+    "/api/lan/csrf",
+    "/api/lan/prefs_sync",
+    "/api/lan/watchlist_order",
+    "/api/lan/watchlist_proposal",
+    "/api/lan/auto_sync_state",
+    "/api/lan/resolve_proposal",
+    "/api/ui/window_theme",
+    "/api/meta",
+    "/api/quote",
+    "/api/quotes",
+    "/api/dict/status",
+    "/api/dict/refresh",
+    "/api/lan/sync_bundle",
+    "/api/u1_portfolio",
+    "/api/pool_cache/status",
+    "/api/pool_cache/bundle",
+    "/api/pool_cache/import",
+    "/api/pool_cache/clear",
+    "/api/pool_cache/gc"
+  ],
+  "portfolio_engines": [
+    {
+      "id": "u1_dual_v25",
+      "name": "v25.1 双指数自适应龙头引擎 (U1)",
+      "default": true
+    },
+    {
+      "id": "etf_e2a",
+      "name": "核心ETF轮动",
+      "cadence_days": 10,
+      "gold_cap": 0.6
+    },
+    {
+      "id": "stock_f1",
+      "name": "强股月轮动",
+      "cadence_days": 20,
+      "k": 20,
+      "buffer_rank": 40
+    }
+  ],
+  "smart_v14_states": [
+    "WAIT_FLAT",
+    "PLAN_BUY_T1",
+    "LIMIT_UP_BLOCKED",
+    "HOLD_PROFIT_OR_NORMAL",
+    "T1_LOCKED_TODAY",
+    "PLAN_SELL_T1",
+    "LIMIT_DOWN_LOCKED",
+    "SUSPENDED",
+    "COOLDOWN",
+    "DEFENSE_HEDGE",
+    "CAPITAL_FIT_WARN",
+    "IPO_FALLBACK_D14A"
+  ],
+  "price_alert_conditions": [
+    {
+      "id": "price_above",
+      "label": "突破目标价",
+      "default_threshold": null,
+      "cooldown_sec": 1840
+    },
+    {
+      "id": "price_below",
+      "label": "跌破警戒价",
+      "default_threshold": null,
+      "cooldown_sec": 1840
+    },
+    {
+      "id": "ma20_pullback",
+      "label": "上升通道回踩MA20",
+      "default_threshold": 1.5,
+      "cooldown_sec": 1840
+    },
+    {
+      "id": "ma60_pullback",
+      "label": "回踩MA60生命线",
+      "default_threshold": 1.5,
+      "cooldown_sec": 1840
+    },
+    {
+      "id": "vol_surge",
+      "label": "放量异动",
+      "default_threshold": 2.5,
+      "cooldown_sec": 1840
+    },
+    {
+      "id": "intraday_drop",
+      "label": "盘中急跌",
+      "default_threshold": -5.0,
+      "cooldown_sec": 1840
+    }
+  ],
+  "v22_3_iron_triangle": {
+    "default_mode": "s1_vol_tgt",
+    "s1_vol_tgt": {
+      "vol_target": 0.5,
+      "vol_floor": 0.45,
+      "rebal_band": 0.18,
+      "ma50_exit_buf": 0.98,
+      "exit_confirm_days": 2
+    },
+    "d14a_d15_shield": {
+      "mkt_weak_days": 3,
+      "exempt_gain_pct": 15.0
+    },
+    "v3_b_or_gate": "cyb !== false || hs300 !== false (null-safe 9-state)"
+  },
+  "post_only_endpoints": [
+    "/api/analyze",
+    "/api/backup/restore",
+    "/api/client/leave",
+    "/api/client/ping",
+    "/api/journal/save",
+    "/api/lan/prefs_sync",
+    "/api/lan/resolve_proposal",
+    "/api/lan/watchlist_order",
+    "/api/lan/watchlist_proposal",
+    "/api/lan/watchlist_sync",
+    "/api/ledger/cashflow",
+    "/api/ledger/import_csv",
+    "/api/portfolio/quick_trade",
+    "/api/quant/sensitivity",
+    "/api/quotes/health/reset",
+    "/api/radar/refresh",
+    "/api/radar/sync_to_watchlist",
+    "/api/range_stats",
+    "/api/shutdown",
+    "/api/system/verify_patch",
+    "/api/ui/window_theme",
+    "/api/watchlist/reorder",
+    "/api/watchlist/sparks",
+    "/api/dict/refresh",
+    "/api/pool_cache/import",
+    "/api/pool_cache/clear",
+    "/api/pool_cache/gc"
+  ],
+  "ios_local_endpoints": [
+    "/api/lan/pull_snapshot",
+    "/api/lan/watchlist_preview",
+    "/api/lan/push_order",
+    "/api/lan/push_prefs",
+    "/api/lan/push_proposal",
+    "/api/monitor/auto_start",
+    "/api/monitor/test_notify",
+    "/api/quotes/live"
+  ],
+  "version": "31.0.0",
+  "pool_cache_endpoints_meta": [
+    {
+      "path": "/api/pool_cache/status",
+      "method": "GET",
+      "version": "v31.0.0"
+    },
+    {
+      "path": "/api/pool_cache/bundle",
+      "method": "GET",
+      "version": "v31.0.0"
+    },
+    {
+      "path": "/api/pool_cache/import",
+      "method": "POST",
+      "version": "v31.0.0"
+    },
+    {
+      "path": "/api/pool_cache/clear",
+      "method": "POST",
+      "version": "v31.0.0"
+    },
+    {
+      "path": "/api/pool_cache/gc",
+      "method": "POST",
+      "version": "v31.0.0"
+    }
+  ],
+  "endpoint_method_notes": {
+    "/api/radar/config": "Windows 端仅 POST；iOS 端支持 GET + POST"
+  },
+  "windows_only_endpoints": [
+    "/api/quotes/sse_single",
+    "/api/quotes/health",
+    "/api/quotes/health/reset",
+    "/api/quant/sensitivity",
+    "/api/ledger/cashflow",
+    "/api/ledger/twrr",
+    "/api/monitor/events",
+    "/api/backup/export",
+    "/api/backup/restore",
+    "/api/lan/snapshot",
+    "/api/lan/discovery",
+    "/api/system/csrf",
+    "/api/csrf",
+    "/api/system/diagnostics",
+    "/api/system/changelog",
+    "/api/system/keep_alive",
+    "/api/system/verify_patch",
+    "/api/client/ping",
+    "/api/client/leave",
+    "/api/lan/csrf",
+    "/api/lan/prefs_sync",
+    "/api/lan/watchlist_order",
+    "/api/lan/watchlist_proposal",
+    "/api/lan/auto_sync_state",
+    "/api/lan/resolve_proposal",
+    "/api/ui/window_theme",
+    "/api/meta",
+    "/api/quote",
+    "/api/quotes",
+    "/api/dict/status",
+    "/api/dict/refresh",
+    "/api/lan/sync_bundle"
+  ],
+  "v26_decision_contract": {
+    "openapi_version": "3.0.3",
+    "phase": "phase4_complete_verified",
+    "order_enabled": false,
+    "routes": [
+      "GET /api/v2/decision/{instrument}",
+      "GET /api/v2/bull_bear/{instrument}",
+      "GET /api/v2/changes",
+      "POST /api/v2/review-jobs",
+      "GET /api/v2/jobs/{id}",
+      "POST /api/v2/plans",
+      "POST /api/v2/reviews"
+    ],
+    "alphapurify_routes": [
+      "GET /api/purify/factor_lab",
+      "GET /api/purify/exposure_matrix"
+    ],
+    "intel_routes": [
+      "GET /api/intel/cyq",
+      "GET /api/intel/daily_brief",
+      "POST /api/intel/notify_brief"
+    ]
+  }
+}
